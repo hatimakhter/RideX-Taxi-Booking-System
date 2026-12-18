@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/admin-layout :: layout(
+      'dashboard',
+      'Admin Dashboard',
+      'Monitor and manage your platform',
+      ~{::section#pageContent})}">
+
+<body>
+
+<section id="pageContent">
+
+    <!-- Welcome Banner -->
+
+    <section class="banner">
+
+        <div>
+
+            <small>PLATFORM OVERVIEW</small>
+
+            <h2>
+                Welcome,
+                <span th:text="${adminName}">Admin</span>!
+            </h2>
+
+            <p>Manage customers, drivers and rides in one place.</p>
+
+            <a class="primary-btn"
+               th:href="@{/admin/bookings}">
+                View Bookings
+            </a>
+
+        </div>
+
+        <i class="fa-solid fa-chart-simple"></i>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <article class="stat">
+
+            <i class="fa-solid fa-users"></i>
+
+            <div>
+                <p>Total Customers</p>
+                <strong th:text="${totalCustomers}">0</strong>
+            </div>
+
+        </article>
+
+        <article class="stat">
+
+            <i class="fa-solid fa-car"></i>
+
+            <div>
+                <p>Total Drivers</p>
+                <strong th:text="${totalDrivers}">0</strong>
+            </div>
+
+        </article>
+
+        <article class="stat">
+
+            <i class="fa-solid fa-route"></i>
+
+            <div>
+                <p>Total Bookings</p>
+                <strong th:text="${totalBookings}">0</strong>
+            </div>
+
+        </article>
+
+        <article class="stat">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <div>
+
+                <p>Completed Ride Fare</p>
+
+                <strong th:text="${totalFare != null
+                    ? '₹' + #numbers.formatDecimal(totalFare,1,2)
+                    : '₹0.00'}">
+                </strong>
+
+                <small>Not necessarily collected</small>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- Booking Analytics -->
+
+    <section class="card">
+
+        <h2>Booking Overview</h2>
+
+        <div class="bars">
+
+            <div class="bar-row">
+
+                <span>Pending</span>
+
+                <progress th:value="${pendingRides}"
+                          th:max="${totalBookings > 0 ? totalBookings : 1}"
+                          aria-label="Pending rides">
+                </progress>
+
+                <strong th:text="${pendingRides}"></strong>
+
+            </div>
+
+            <div class="bar-row">
+
+                <span>Accepted</span>
+
+                <progress th:value="${acceptedRides}"
+                          th:max="${totalBookings > 0 ? totalBookings : 1}"
+                          aria-label="Accepted rides">
+                </progress>
+
+                <strong th:text="${acceptedRides}"></strong>
+
+            </div>
+
+            <div class="bar-row">
+
+                <span>In Progress</span>
+
+                <progress th:value="${inProgressRides}"
+                          th:max="${totalBookings > 0 ? totalBookings : 1}"
+                          aria-label="In progress rides">
+                </progress>
+
+                <strong th:text="${inProgressRides}"></strong>
+
+            </div>
+
+            <div class="bar-row">
+
+                <span>Completed</span>
+
+                <progress th:value="${completedRides}"
+                          th:max="${totalBookings > 0 ? totalBookings : 1}"
+                          aria-label="Completed rides">
+                </progress>
+
+                <strong th:text="${completedRides}"></strong>
+
+            </div>
+
+            <div class="bar-row">
+
+                <span>Cancelled</span>
+
+                <progress th:value="${cancelledRides}"
+                          th:max="${totalBookings > 0 ? totalBookings : 1}"
+                          aria-label="Cancelled rides">
+                </progress>
+
+                <strong th:text="${cancelledRides}"></strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Recent Bookings -->
+
+    <section class="card">
+
+        <div class="card-heading">
+
+            <h2>Recent Bookings</h2>
+
+            <a th:href="@{/admin/bookings}">
+                View All
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <p class="empty"
+           th:if="${#lists.isEmpty(bookings)}">
+            No bookings available.
+        </p>
+
+        <div class="table-wrap"
+             th:unless="${#lists.isEmpty(bookings)}">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Driver</th>
+                    <th>Vehicle</th>
+                    <th>Fare</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="ride : ${bookings}">
+
+                    <td th:text="|#RX${ride.id}|"></td>
+
+                    <td th:text="${ride.customer.name}"></td>
+
+                    <td th:text="${ride.driver != null
+                        ? ride.driver.name : 'Not Assigned'}">
+                    </td>
+
+                    <td th:text="${ride.vehicleType}"></td>
+
+                    <td th:text="|₹${#numbers.formatDecimal(ride.fare,1,2)}|">
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${ride.status.name()}"
+                              th:text="${ride.status.name()}">
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/admin-layout :: layout(
+      'payments',
+      'Payment Management',
+      'Monitor payments and transaction history',
+      ~{::section#pageContent})}">
+
+<body>
+
+<section id="pageContent">
+
+    <section class="banner">
+
+        <div>
+
+            <small>RIDEX FINANCE</small>
+
+            <h2>Payment Overview</h2>
+
+            <p>Track ride payments and financial activity.</p>
+
+        </div>
+
+        <i class="fa-solid fa-wallet"></i>
+
+    </section>
+
+    <!-- Revenue Statistics -->
+
+    <div class="stats">
+
+        <article class="stat">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <div>
+
+                <p>Total Collection</p>
+
+                <strong th:text="${totalRevenue != null
+                    ? '₹' + #numbers.formatDecimal(totalRevenue,1,2)
+                    : '₹0.00'}">
+                </strong>
+
+                <small>All paid transactions</small>
+
+            </div>
+
+        </article>
+
+        <article class="stat">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            <div>
+
+                <p>Online Collection</p>
+
+                <strong th:text="${onlineRevenue != null
+                    ? '₹' + #numbers.formatDecimal(onlineRevenue,1,2)
+                    : '₹0.00'}">
+                </strong>
+
+                <small>Razorpay payments</small>
+
+            </div>
+
+        </article>
+
+        <article class="stat">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+            <div>
+
+                <p>Cash Collection</p>
+
+                <strong th:text="${cashRevenue != null
+                    ? '₹' + #numbers.formatDecimal(cashRevenue,1,2)
+                    : '₹0.00'}">
+                </strong>
+
+                <small>Driver confirmed payments</small>
+
+            </div>
+
+        </article>
+
+        <article class="stat">
+
+            <i class="fa-solid fa-receipt"></i>
+
+            <div>
+
+                <p>Total Transactions</p>
+
+                <strong th:text="${totalTransactions != null
+                    ? totalTransactions : 0}">
+                </strong>
+
+                <small>All payment records</small>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- Transaction Overview -->
+
+    <section class="card">
+
+        <h2>Transaction Overview</h2>
+
+        <div class="overview-grid">
+
+            <div class="overview-item">
+
+                <span class="status PAID">Successful</span>
+
+                <h3 th:text="${successfulPayments != null
+                    ? successfulPayments : 0}">
+                </h3>
+
+            </div>
+
+            <div class="overview-item">
+
+                <span class="status PENDING">Pending</span>
+
+                <h3 th:text="${pendingPayments != null
+                    ? pendingPayments : 0}">
+                </h3>
+
+            </div>
+
+            <div class="overview-item">
+
+                <span class="status FAILED">Failed</span>
+
+                <h3 th:text="${failedPayments != null
+                    ? failedPayments : 0}">
+                </h3>
+
+            </div>
+
+            <div class="overview-item">
+
+                <span class="status REFUNDED">Refunded</span>
+
+                <h3 th:text="${refundedPayments != null
+                    ? refundedPayments : 0}">
+                </h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Transaction History -->
+
+    <section class="card" data-records>
+
+        <h2>All Transactions</h2>
+
+        <div class="toolbar">
+
+            <label class="search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       data-search
+                       aria-label="Search transactions"
+                       placeholder="Search transactions...">
+
+            </label>
+
+            <select data-filter="status"
+                    aria-label="Payment status">
+
+                <option value="">All Status</option>
+                <option value="PAID">Paid</option>
+                <option value="PENDING">Pending</option>
+                <option value="FAILED">Failed</option>
+                <option value="REFUNDED">Refunded</option>
+
+            </select>
+
+            <select data-filter="method"
+                    aria-label="Payment method">
+
+                <option value="">All Methods</option>
+                <option value="ONLINE">Online</option>
+                <option value="CASH">Cash</option>
+
+            </select>
+
+            <button type="button" data-reset>
+                Reset
+            </button>
+
+        </div>
+
+        <p class="muted" data-count aria-live="polite"></p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Ride ID</th>
+                    <th>Customer</th>
+                    <th>Driver</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Razorpay ID</th>
+                    <th>Created Date</th>
+                    <th>Paid Date</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="payment : ${payments}"
+                    th:with="
+                        paymentStatus=${payment.status != null
+                            ? payment.status.name() : 'UNKNOWN'},
+                        paymentMethod=${payment.paymentMethod != null
+                            ? payment.paymentMethod.name() : 'UNKNOWN'}"
+                    th:data-status="${paymentStatus}"
+                    th:data-method="${paymentMethod}">
+
+                    <td th:text="|#TXN${payment.id}|"></td>
+
+                    <td th:text="${payment.booking != null
+                        ? '#RX' + payment.booking.id : '-'}">
+                    </td>
+
+                    <td>
+
+                        <strong th:text="${payment.booking != null
+                            and payment.booking.customer != null
+                            ? payment.booking.customer.name
+                            : 'Unknown Customer'}">
+                        </strong>
+
+                        <small th:text="${payment.booking != null
+                            and payment.booking.customer != null
+                            ? payment.booking.customer.email : '-'}">
+                        </small>
+
+                    </td>
+
+                    <td th:text="${payment.booking != null
+                        and payment.booking.driver != null
+                        ? payment.booking.driver.name
+                        : 'Not Assigned'}">
+                    </td>
+
+                    <td class="amount"
+                        th:text="${payment.amount != null
+                            ? '₹' + #numbers.formatDecimal(payment.amount,1,2)
+                            : '-'}">
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${paymentMethod}">
+
+                            <i th:if="${paymentMethod == 'ONLINE'}"
+                               class="fa-solid fa-credit-card">
+                            </i>
+
+                            <i th:if="${paymentMethod == 'CASH'}"
+                               class="fa-solid fa-money-bill">
+                            </i>
+
+                            <span th:text="${paymentMethod}"></span>
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${paymentStatus}"
+                              th:text="${paymentStatus}">
+                        </span>
+
+                    </td>
+
+                    <td th:text="${#strings.isEmpty(payment.razorpayPaymentId)
+                        ? '-' : payment.razorpayPaymentId}">
+                    </td>
+
+                    <td th:text="${payment.createdAt != null
+                        ? #temporals.format(
+                            payment.createdAt,'dd MMM yyyy, hh:mm a')
+                        : '-'}">
+                    </td>
+
+                    <td th:text="${payment.paidAt != null
+                        ? #temporals.format(
+                            payment.paidAt,'dd MMM yyyy, hh:mm a')
+                        : '-'}">
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="empty" data-empty hidden>
+            No matching transactions found.
+        </div>
+
+        <div class="pagination">
+
+            <button type="button" data-prev>Previous</button>
+
+            <span data-page></span>
+
+            <button type="button" data-next>Next</button>
+
+        </div>
+
+    </section>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rate Your Ride | RideX</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/customer-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/customer-review.css}">
+
+</head>
+
+<body class="customer-dashboard customer-review-page">
+
+<div class="dashboard-layout">
+
+    <div class="desktop-sidebar">
+
+        <aside th:replace="~{fragments/customer-sidebar :: sidebar('rides')}">
+        </aside>
+
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        id="menuBtn"
+                        class="menu-toggle"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <a th:href="@{/}" class="mobile-logo">
+                    Ride<span>X.</span>
+                </a>
+
+                <div class="page-heading">
+
+                    <h1>Rate your ride</h1>
+                    <p>Share your experience</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <section class="review-container">
+
+                <article class="review-card">
+
+                    <!-- Heading -->
+
+                    <div class="review-heading">
+
+                        <div class="review-heading-icon">
+
+                            <i class="fa-solid fa-star"></i>
+
+                        </div>
+
+                        <h2>How was your ride?</h2>
+
+                        <p>Your feedback helps us improve.</p>
+
+                    </div>
+
+                    <!-- Driver Information -->
+
+                    <div class="review-driver">
+
+                        <div class="driver-avatar">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+                        <div class="driver-info">
+
+                            <h3 th:text="${booking.driver != null
+                                ? booking.driver.name
+                                : 'Your driver'}">
+                            </h3>
+
+                            <p th:text="|Ride #RX${booking.id} · ${booking.vehicleType}|">
+                            </p>
+
+                        </div>
+
+                        <span class="review-completed">
+
+                            <i class="fa-solid fa-circle-check"></i>
+                            Completed
+
+                        </span>
+
+                    </div>
+
+                    <!-- Ride Details -->
+
+                    <div class="review-ride-details">
+
+                        <div class="review-location">
+
+                            <i class="fa-solid fa-circle-dot pickup-icon">
+                            </i>
+
+                            <div>
+
+                                <small>Pickup location</small>
+
+                                <p th:text="${booking.pickupLocation}">
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="review-location">
+
+                            <i class="fa-solid fa-location-dot drop-icon">
+                            </i>
+
+                            <div>
+
+                                <small>Destination</small>
+
+                                <p th:text="${booking.dropLocation}">
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="review-trip-summary">
+
+                            <div>
+
+                                <small>Distance</small>
+
+                                <strong th:text="|${booking.distance} km|">
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <small>Ride fare</small>
+
+                                <strong th:text="|₹${#numbers.formatDecimal(booking.fare, 1, 2)}|">
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Review Form -->
+
+                    <form id="reviewForm"
+                          th:action="@{/customer/review/submit}"
+                          th:object="${review}"
+                          method="post">
+
+                        <input type="hidden"
+                               th:field="*{bookingId}">
+
+                        <div class="review-errors"
+                             role="alert"
+                             th:if="${#fields.hasGlobalErrors()}">
+
+                            <p th:each="err : ${#fields.globalErrors()}"
+                               th:text="${err}">
+                            </p>
+
+                        </div>
+
+                        <!-- Star Rating -->
+
+                        <fieldset class="rating-section">
+
+                            <legend>Rate your experience</legend>
+
+                            <div class="star-rating">
+
+                                <th:block th:each="star : ${#numbers.sequence(1, 5)}">
+
+                                    <input type="radio"
+                                           th:field="*{rating}"
+                                           th:value="${star}"
+                                           th:id="|rating${star}|"
+                                           required>
+
+                                    <label th:for="|rating${star}|"
+                                           th:attr="data-rating=${star},
+                                                    aria-label=|${star} out of 5 stars|">
+
+                                        <i class="fa-solid fa-star"
+                                           aria-hidden="true">
+                                        </i>
+
+                                    </label>
+
+                                </th:block>
+
+                            </div>
+
+                            <p id="ratingText"
+                               aria-live="polite">
+
+                                Select your rating
+
+                            </p>
+
+                            <p class="field-error"
+                               th:if="${#fields.hasErrors('rating')}"
+                               th:errors="*{rating}">
+                            </p>
+
+                        </fieldset>
+
+                        <!-- Feedback -->
+
+                        <div class="feedback-section">
+
+                            <label for="comment">
+
+                                Additional feedback
+                                <span>(Optional)</span>
+
+                            </label>
+
+                            <textarea th:field="*{comment}"
+                                      id="comment"
+                                      rows="5"
+                                      maxlength="1000"
+                                      placeholder="Tell us about your ride experience...">
+                            </textarea>
+
+                            <div class="character-count">
+
+                                <span id="charCount">0</span>/1000
+
+                            </div>
+
+                            <p class="field-error"
+                               th:if="${#fields.hasErrors('comment')}"
+                               th:errors="*{comment}">
+                            </p>
+
+                        </div>
+
+                        <button type="submit"
+                                id="submitReview"
+                                class="submit-review-btn">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit Review
+
+                        </button>
+
+                        <a th:href="@{/customer/my-rides}"
+                           class="skip-review">
+
+                            Skip for now
+
+                        </a>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<dialog id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Navigation menu">
+
+    <button type="button"
+            id="closeMenu"
+            class="menu-close"
+            aria-label="Close navigation">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/customer-sidebar :: sidebar('rides')}">
+    </aside>
+
+</dialog>
+
+<script th:src="@{/js/customer-dashboard.js}" defer></script>
+<script th:src="@{/js/review.js}" defer></script>
+
+</body>
+</html>

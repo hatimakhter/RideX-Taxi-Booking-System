@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside class="sidebar" th:fragment="sidebar(activePage)">
+
+    <a class="logo" th:href="@{/}">
+        <i class="fa-solid fa-car"></i>
+        Ride<span>X.</span>
+    </a>
+
+    <p class="menu-title">ADMIN WORKSPACE</p>
+
+    <nav aria-label="Admin navigation">
+
+        <a th:href="@{/admin/dashboard}"
+           th:classappend="${activePage == 'dashboard' ? 'active' : ''}">
+            <i class="fa-solid fa-table-columns"></i>
+            Dashboard
+        </a>
+
+        <a th:href="@{/admin/customers}"
+           th:classappend="${activePage == 'customers' ? 'active' : ''}">
+            <i class="fa-solid fa-users"></i>
+            Customers
+        </a>
+
+        <a th:href="@{/admin/drivers}"
+           th:classappend="${activePage == 'drivers' ? 'active' : ''}">
+            <i class="fa-solid fa-car"></i>
+            Drivers
+        </a>
+
+        <a th:href="@{/admin/bookings}"
+           th:classappend="${activePage == 'bookings' ? 'active' : ''}">
+            <i class="fa-solid fa-route"></i>
+            Bookings
+        </a>
+
+        <a th:href="@{/admin/payments}"
+           th:classappend="${activePage == 'payments' ? 'active' : ''}">
+            <i class="fa-solid fa-wallet"></i>
+            Payments
+        </a>
+
+        <a th:href="@{/admin/reviews}"
+           th:classappend="${activePage == 'reviews' ? 'active' : ''}">
+            <i class="fa-solid fa-star"></i>
+            Reviews
+        </a>
+
+        <p class="menu-title">GENERAL</p>
+
+        <a th:href="@{/}">
+            <i class="fa-solid fa-house"></i>
+            Homepage
+        </a>
+
+    </nav>
+
+    <form class="logout"
+          th:action="@{/logout}"
+          method="post">
+
+        <button type="submit">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sign out
+        </button>
+
+    </form>
+
+</aside>
+
+</body>
+</html>

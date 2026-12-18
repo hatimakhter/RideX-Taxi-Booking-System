@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside class="sidebar"
+       th:fragment="sidebar(activePage)">
+
+    <!-- Logo -->
+
+    <a th:href="@{/}" class="logo">
+
+        <span class="sidebar-logo-icon">
+            <i class="fa-solid fa-car"></i>
+        </span>
+
+        <strong>Ride<span>X.</span></strong>
+
+    </a>
+
+    <!-- Navigation -->
+
+    <p class="menu-title">DRIVER WORKSPACE</p>
+
+    <nav class="sidebar-menu"
+         aria-label="Driver navigation">
+
+        <a th:href="@{/driver/dashboard}"
+           th:classappend="${activePage == 'dashboard' ? 'active' : ''}"
+           th:attr="aria-current=${activePage == 'dashboard' ? 'page' : null}">
+
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Overview</span>
+
+        </a>
+
+        <a th:href="@{/driver/available-rides}"
+           th:classappend="${activePage == 'available' ? 'active' : ''}"
+           th:attr="aria-current=${activePage == 'available' ? 'page' : null}">
+
+            <i class="fa-solid fa-car"></i>
+            <span>Available Rides</span>
+
+        </a>
+
+        <a th:href="@{/driver/my-rides}"
+           th:classappend="${activePage == 'rides' ? 'active' : ''}"
+           th:attr="aria-current=${activePage == 'rides' ? 'page' : null}">
+
+            <i class="fa-solid fa-route"></i>
+            <span>My Rides</span>
+
+        </a>
+
+        <a th:href="@{/driver/reviews}"
+           th:classappend="${activePage == 'reviews' ? 'active' : ''}"
+           th:attr="aria-current=${activePage == 'reviews' ? 'page' : null}">
+
+            <i class="fa-solid fa-star"></i>
+            <span>My Reviews</span>
+
+        </a>
+
+        <a th:href="@{/driver/profile}"
+           th:classappend="${activePage == 'profile' ? 'active' : ''}"
+           th:attr="aria-current=${activePage == 'profile' ? 'page' : null}">
+
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+
+        </a>
+
+    </nav>
+
+    <p class="menu-title general-menu-title">
+        GENERAL
+    </p>
+
+    <nav class="sidebar-menu"
+         aria-label="General navigation">
+
+        <a th:href="@{/}">
+
+            <i class="fa-solid fa-house"></i>
+            <span>Back to Home</span>
+
+        </a>
+
+    </nav>
+
+    <!-- Sidebar Footer -->
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-account">
+
+            <div class="sidebar-avatar">
+                <i class="fa-solid fa-id-card"></i>
+            </div>
+
+            <div>
+                <strong>Driver Account</strong>
+                <small>RideX Partner</small>
+            </div>
+
+        </div>
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button type="submit"
+                    class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sign Out</span>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+</body>
+</html>

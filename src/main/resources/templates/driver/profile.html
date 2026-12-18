@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Profile | RideX</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/driver-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/driver-profile.css}">
+</head>
+
+<body class="driver-dashboard driver-profile-page">
+
+<div class="dashboard-layout">
+
+    <div class="desktop-sidebar">
+        <aside th:replace="~{fragments/driver-sidebar :: sidebar('profile')}">
+        </aside>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+                    <h2>My Profile</h2>
+                    <p>Manage your driver and vehicle information</p>
+                </div>
+
+            </div>
+
+            <a th:href="@{/driver/dashboard}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Dashboard</span>
+            </a>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Profile Banner -->
+
+            <section class="profile-banner">
+
+                <div class="profile-banner-icon">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+
+                <div>
+                    <span>DRIVER ACCOUNT</span>
+                    <h1>Driver Profile</h1>
+                    <p>Keep your licence and vehicle information up to date.</p>
+                </div>
+
+            </section>
+
+            <div class="alert error"
+                 role="alert"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+            <!-- Profile Form -->
+
+            <section class="content-card profile-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Driver &amp; Vehicle Details</h2>
+                        <p>Enter your registered vehicle information.</p>
+                    </div>
+                </div>
+
+                <form th:action="@{/driver/profile}"
+                      th:object="${driverProfile}"
+                      method="post"
+                      class="profile-form"
+                      data-submit-once>
+
+                    <div class="alert error"
+                         th:if="${#fields.hasGlobalErrors()}">
+
+                        <p th:each="err : ${#fields.globalErrors()}"
+                           th:text="${err}">
+                        </p>
+
+                    </div>
+
+                    <div class="profile-form-grid">
+
+                        <!-- Licence Number -->
+
+                        <div class="form-field">
+
+                            <label for="licenseNumber">
+                                Driving Licence Number
+                                <span class="required">*</span>
+                            </label>
+
+                            <div class="profile-input">
+                                <i class="fa-solid fa-id-card"></i>
+
+                                <input type="text"
+                                       th:field="*{licenseNumber}"
+                                       maxlength="30"
+                                       placeholder="Enter licence number"
+                                       spellcheck="false"
+                                       required>
+                            </div>
+
+                            <small class="field-error"
+                                   th:errors="*{licenseNumber}">
+                            </small>
+
+                        </div>
+
+                        <!-- Vehicle Number -->
+
+                        <div class="form-field">
+
+                            <label for="vehicleNumber">
+                                Vehicle Registration Number
+                                <span class="required">*</span>
+                            </label>
+
+                            <div class="profile-input">
+                                <i class="fa-solid fa-car"></i>
+
+                                <input type="text"
+                                       th:field="*{vehicleNumber}"
+                                       maxlength="20"
+                                       placeholder="BR01AB1234"
+                                       spellcheck="false"
+                                       required>
+                            </div>
+
+                            <small class="field-error"
+                                   th:errors="*{vehicleNumber}">
+                            </small>
+
+                        </div>
+
+                        <!-- Vehicle Model -->
+
+                        <div class="form-field full-width">
+
+                            <label for="vehicleModel">
+                                Vehicle Model
+                                <span class="required">*</span>
+                            </label>
+
+                            <div class="profile-input">
+                                <i class="fa-solid fa-car-side"></i>
+
+                                <input type="text"
+                                       th:field="*{vehicleModel}"
+                                       maxlength="100"
+                                       placeholder="Maruti Suzuki Dzire"
+                                       required>
+                            </div>
+
+                            <small class="field-error"
+                                   th:errors="*{vehicleModel}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Vehicle Selection -->
+
+                    <fieldset class="vehicle-fieldset">
+
+                        <legend>
+                            Select Vehicle Type
+                            <span class="required">*</span>
+                        </legend>
+
+                        <p class="field-description">
+                            Choose the category that matches your vehicle.
+                        </p>
+
+                        <div class="vehicle-options">
+
+                            <div class="vehicle-option"
+                                 th:each="type : ${vehicleTypes}">
+
+                                <input type="radio"
+                                       th:field="*{vehicleType}"
+                                       th:value="${type}"
+                                       required>
+
+                                <label class="vehicle-card"
+                                       th:for="${#ids.prev('vehicleType')}">
+
+                                    <span class="vehicle-check">
+                                        <i class="fa-solid fa-check"></i>
+                                    </span>
+
+                                    <img th:src="@{/images/{file}(file=${#strings.toLowerCase(type.name()) + '.png'})}"
+                                         th:alt="${type.name()}">
+
+                                    <strong th:text="${type}">
+                                        MINI
+                                    </strong>
+
+                                    <small th:text="${type.name() == 'MINI' ? 'Compact car' : (type.name() == 'SEDAN' ? 'Comfortable sedan' : 'Spacious SUV')}">
+                                    </small>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <small class="field-error"
+                               th:errors="*{vehicleType}">
+                        </small>
+
+                    </fieldset>
+
+                    <!-- Information -->
+
+                    <div class="profile-note">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p>
+                            Your vehicle category is used to match
+                            you with suitable ride requests.
+                            Make sure your information is correct.
+                        </p>
+
+                    </div>
+
+                    <!-- Actions -->
+
+                    <div class="profile-actions">
+
+                        <a th:href="@{/driver/dashboard}"
+                           class="secondary-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="dark-btn">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Profile
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Mobile Navigation -->
+
+<dialog class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Driver navigation">
+
+    <button type="button"
+            class="menu-close"
+            id="closeMenu"
+            aria-label="Close navigation">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <aside th:replace="~{fragments/driver-sidebar :: sidebar('profile')}">
+    </aside>
+
+</dialog>
+
+<script th:src="@{/js/driver-dashboard.js}" defer></script>
+
+</body>
+</html>

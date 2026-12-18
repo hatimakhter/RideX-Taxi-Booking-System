@@ -1,0 +1,63 @@
+services:
+
+  db:
+    image: mariadb:11.4
+    container_name: ridex-db
+    restart: unless-stopped
+
+    environment:
+      MARIADB_DATABASE: taxi_booking
+      MARIADB_USER: ridex
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Required}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Required}
+
+    volumes:
+      - ridex_db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    networks:
+      - ridex-network
+
+  app:
+    image: ridex-app:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: ridex-app
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8086:8085"
+
+    environment:
+      DB_URL: jdbc:mariadb://db:3306/taxi_booking
+      DB_USERNAME: ridex
+      DB_PASSWORD: ${DB_PASSWORD:?Required}
+
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:?Required}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:?Required}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:?Required}
+
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - ridex-network
+
+volumes:
+  ridex_db_data:
+
+networks:
+  ridex-network:
+    driver: bridge

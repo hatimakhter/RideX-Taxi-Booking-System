@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | RideX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/customer-dashboard.css}">
+</head>
+
+<body class="customer-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- Desktop Sidebar -->
+
+    <div class="desktop-sidebar">
+
+        <aside th:replace="~{fragments/customer-sidebar :: sidebar('dashboard')}">
+        </aside>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <a class="mobile-logo" th:href="@{/}">
+                    Ride<span>X.</span>
+                </a>
+
+                <div class="page-heading">
+                    <h1>Overview</h1>
+                    <p>Manage your rides and bookings.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <a th:href="@{/}" class="home-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Homepage</span>
+                </a>
+
+                <details class="profile-dropdown">
+
+                    <summary class="profile-button">
+
+                        <span class="avatar"
+                              th:text="${customerName != null
+                                  and !#strings.isEmpty(customerName)
+                                  ? #strings.substring(customerName, 0, 1)
+                                  : 'U'}">
+                            U
+                        </span>
+
+                        <span class="profile-name"
+                              th:text="${customerName}">
+                            Customer
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="profile-menu">
+
+                        <div class="profile-info">
+                            <strong th:text="${customerName}">
+                                Customer
+                            </strong>
+                            <small>Customer account</small>
+                        </div>
+
+                        <a th:href="@{/customer/my-rides}">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            My rides
+                        </a>
+
+                        <a th:href="@{/customer/payment/transactions}">
+                            <i class="fa-solid fa-wallet"></i>
+                            Transactions
+                        </a>
+
+                        <form th:action="@{/logout}" method="post">
+
+                            <button type="submit" class="signout-btn">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                Logout
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Alert Messages -->
+
+            <div class="alert success"
+                 th:if="${success != null}"
+                 role="status">
+
+                <i class="fa-solid fa-circle-check"></i>
+                <span th:text="${success}"></span>
+
+            </div>
+
+            <div class="alert error"
+                 th:if="${error != null}"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${error}"></span>
+
+            </div>
+
+            <!-- Welcome Section -->
+
+            <section class="welcome-section">
+
+                <h2>
+                    Welcome back,
+                    <span th:text="${customerName}">Customer</span>.
+                </h2>
+
+                <p>Where would you like to go today?</p>
+
+            </section>
+
+            <!-- Booking Banner -->
+
+            <section class="booking-banner">
+
+                <div class="banner-content">
+
+                    <h2>Your next ride is waiting.</h2>
+
+                    <p>
+                        Choose your destination, compare fares
+                        and book your ride in minutes.
+                    </p>
+
+                    <a th:href="@{/customer/book-ride}"
+                       class="primary-btn">
+
+                        Book a ride
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="banner-image">
+
+                    <img th:src="@{/images/taxi.png}"
+                         alt="RideX taxi">
+
+                </div>
+
+            </section>
+
+            <!-- Statistics -->
+
+            <section class="stats-grid"
+                     aria-label="Ride statistics">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+
+                    <div>
+                        <p>Total rides</p>
+                        <h3 th:text="${totalRides}">0</h3>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon yellow">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending rides</p>
+                        <h3 th:text="${pendingRides}">0</h3>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed rides</p>
+                        <h3 th:text="${completedRides}">0</h3>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+
+                    <div>
+                        <p>Cancelled rides</p>
+                        <h3 th:text="${cancelledRides}">0</h3>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Quick Actions -->
+
+            <section class="quick-section">
+
+                <h2 class="section-title">Quick actions</h2>
+
+                <div class="quick-grid">
+
+                    <a th:href="@{/customer/book-ride}"
+                       class="quick-card">
+
+                        <span class="quick-icon">
+                            <i class="fa-solid fa-car-side"></i>
+                        </span>
+
+                        <span class="quick-details">
+                            <strong>Book a ride</strong>
+                            <small>Plan your next journey</small>
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+                    <a th:href="@{/customer/my-rides}"
+                       class="quick-card">
+
+                        <span class="quick-icon">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </span>
+
+                        <span class="quick-details">
+                            <strong>My rides</strong>
+                            <small>View bookings and reviews</small>
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+                    <a th:href="@{/customer/payment/transactions}"
+                       class="quick-card">
+
+                        <span class="quick-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </span>
+
+                        <span class="quick-details">
+                            <strong>Transactions</strong>
+                            <small>Payments and invoices</small>
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Rides -->
+
+            <section class="content-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Recent rides</h2>
+                        <p>Your latest booking activity</p>
+                    </div>
+
+                    <a th:href="@{/customer/my-rides}"
+                       class="view-all">
+
+                        View all
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- Empty State -->
+
+                <div class="empty-state"
+                     th:if="${#lists.isEmpty(bookings)}">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+
+                    <h3>No rides yet</h3>
+
+                    <p>Your booked rides will appear here.</p>
+
+                    <a th:href="@{/customer/book-ride}"
+                       class="primary-btn">
+                        Book your first ride
+                    </a>
+
+                </div>
+
+                <!-- Desktop and Mobile Ride List -->
+
+                <div class="ride-list"
+                     th:unless="${#lists.isEmpty(bookings)}">
+
+                    <article class="ride-card"
+                             th:each="ride : ${bookings}">
+
+                        <div class="ride-main">
+
+                            <div class="ride-icon">
+                                <i class="fa-solid fa-car"></i>
+                            </div>
+
+                            <div class="ride-details">
+
+                                <strong th:text="|Ride #RX${ride.id}|">
+                                    Ride #RX1
+                                </strong>
+
+                                <small th:text="${ride.bookingTime != null
+                                    ? #temporals.format(ride.bookingTime,
+                                    'dd MMM yyyy, hh:mm a') : '—'}">
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ride-route">
+
+                            <div>
+                                <i class="fa-solid fa-circle pickup-dot"></i>
+                                <span th:text="${ride.pickupLocation}"></span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-location-dot drop-dot"></i>
+                                <span th:text="${ride.dropLocation}"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="ride-price">
+
+                            <strong th:text="|₹${#numbers.formatDecimal(ride.fare, 1, 2)}|">
+                                ₹0.00
+                            </strong>
+
+                            <small th:text="|${ride.distance} km|"></small>
+
+                        </div>
+
+                        <div class="ride-status">
+
+                            <span class="status-badge"
+                                  th:classappend="${ride.status.name()}"
+                                  th:text="${#strings.replace(ride.status.name(), '_', ' ')}">
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Fare Summary -->
+
+            <section class="fare-summary">
+
+                <div class="quick-icon">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+
+                <div class="fare-details">
+                    <p>Completed ride fares</p>
+                    <h2 th:text="|₹${#numbers.formatDecimal(totalSpent, 1, 2)}|">
+                        ₹0.00
+                    </h2>
+                </div>
+
+                <a th:href="@{/customer/payment/transactions}"
+                   class="view-all">
+                    View payments
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                &copy; 2026 RideX.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Mobile Sliding Menu -->
+
+<dialog id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Navigation menu">
+
+    <button type="button"
+            id="closeMenu"
+            class="menu-close"
+            aria-label="Close navigation">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/customer-sidebar :: sidebar('dashboard')}">
+    </aside>
+
+</dialog>
+
+<script th:src="@{/js/customer-dashboard.js}" defer></script>
+
+</body>
+</html>

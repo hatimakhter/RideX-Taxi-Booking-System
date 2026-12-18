@@ -1,0 +1,957 @@
+/* =========================================
+   RIDEX MY RIDES PAGE
+========================================= */
+
+.rides-page {
+    --rides-dark: #111827;
+    --rides-yellow: #ffd43b;
+    --rides-muted: #64748b;
+    --rides-border: #e5e7eb;
+    --rides-surface: #f5f6f8;
+    --rides-white: #ffffff;
+}
+
+.rides-page [hidden] {
+    display: none !important;
+}
+
+/* Page Heading */
+
+.rides-heading {
+    margin-bottom: 28px;
+}
+
+.rides-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #927000;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.rides-heading h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    line-height: 1.3;
+}
+
+.rides-heading p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--rides-muted);
+    line-height: 1.7;
+}
+
+/* Primary Button */
+
+.rides-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--rides-dark);
+    color: #ffffff;
+    text-decoration: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.rides-primary-btn:hover {
+    background: #263244;
+    color: #ffffff;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.ride-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.ride-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--rides-border);
+    border-radius: 13px;
+}
+
+.ride-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.total-icon {
+    background: #fff3c4;
+    color: #927000;
+}
+
+.active-icon {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.completed-icon {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.cancelled-icon {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.ride-stat-card p {
+    font-size: 12px;
+    color: var(--rides-muted);
+    font-weight: 500;
+}
+
+.ride-stat-card h3 {
+    margin-top: 6px;
+    font-size: 27px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+/* =========================================
+   RIDE HISTORY
+========================================= */
+
+.rides-history {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--rides-border);
+    border-radius: 15px;
+    background: #ffffff;
+}
+
+.rides-history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.rides-history-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rides-history-heading p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--rides-muted);
+}
+
+.ride-count {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--rides-muted);
+}
+
+/* =========================================
+   FILTERS AND SEARCH
+========================================= */
+
+.rides-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.ride-filters {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 5px;
+    border-radius: 10px;
+    background: var(--rides-surface);
+}
+
+.filter-btn {
+    min-height: 36px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--rides-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.filter-btn:hover {
+    color: var(--rides-dark);
+}
+
+.filter-btn.active {
+    background: #ffffff;
+    color: var(--rides-dark);
+    font-weight: 600;
+    box-shadow: 0 1px 4px #0000000c;
+}
+
+.ride-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 240px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--rides-border);
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.ride-search i {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--rides-muted);
+}
+
+.ride-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    color: var(--rides-dark);
+}
+
+.ride-search:focus-within {
+    border-color: #b58a00;
+    box-shadow: 0 0 0 3px #ffd43b25;
+}
+
+/* =========================================
+   RIDE CARD
+========================================= */
+
+.ride-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ride-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--rides-border);
+    border-radius: 13px;
+    background: #ffffff;
+    /*transition: border-color 0.2s ease;*/
+}
+
+/*
+.ride-card:hover {
+    border-color: #cbd5e1;
+}
+*/
+
+/* Card Header */
+
+.ride-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--rides-border);
+}
+
+.ride-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ride-car-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--rides-surface);
+    color: var(--rides-dark);
+    font-size: 17px;
+}
+
+.ride-identity h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ride-identity p {
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--rides-muted);
+}
+
+/* =========================================
+   STATUS INDICATORS
+========================================= */
+
+.ride-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #f3f4f6;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ride-status.PENDING {
+    background: #fffbeb;
+    color: #a16207;
+}
+
+.ride-status.ACCEPTED {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.ride-status.IN_PROGRESS {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.ride-status.COMPLETED {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.ride-status.CANCELLED {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* =========================================
+   ROUTE INFORMATION
+========================================= */
+
+.ride-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 25px;
+    padding: 24px 22px;
+}
+
+.ride-route {
+    min-width: 0;
+}
+
+.route-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.route-marker {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.pickup-marker {
+    color: #16a34a;
+}
+
+.drop-marker {
+    color: #dc2626;
+}
+
+.route-connector {
+    height: 23px;
+    margin: 4px 0 4px 11px;
+    border-left: 2px dashed #cbd5e1;
+}
+
+.route-location {
+    min-width: 0;
+}
+
+.route-location small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: var(--rides-muted);
+}
+
+.route-location p {
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   VEHICLE, DISTANCE AND FARE
+========================================= */
+
+.ride-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-width: 0;
+    padding-left: 25px;
+    border-left: 1px solid var(--rides-border);
+}
+
+.ride-detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ride-detail-item > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--rides-muted);
+}
+
+.ride-detail-item > strong {
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.ride-fare {
+    padding-top: 13px;
+    border-top: 1px solid var(--rides-border);
+}
+
+.ride-fare > strong {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.ride-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 15px 22px;
+    border-top: 1px solid var(--rides-border);
+    background: #fafbfc;
+}
+
+.ride-progress-text > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--rides-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ride-progress-text i {
+    font-size: 13px;
+}
+
+.ride-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ride-actions form {
+    margin: 0;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.rides-page .cancel-btn,
+.rides-page .rate-ride-btn,
+.rides-page .ride-payment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.rides-page .cancel-btn {
+    border: 1px solid #fecaca;
+    background: #ffffff;
+    color: #b91c1c;
+}
+
+.rides-page .cancel-btn:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+.rides-page .cancel-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.rides-page .rate-ride-btn {
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: var(--rides-dark);
+}
+
+.rides-page .rate-ride-btn:hover {
+    background: #fffbeb;
+    border-color: #eab308;
+}
+
+.rides-page .rate-ride-btn i {
+    color: #a16207;
+}
+
+.rides-page .ride-payment-btn {
+    border: 1px solid var(--rides-dark);
+    background: var(--rides-dark);
+    color: #ffffff;
+}
+
+.rides-page .ride-payment-btn:hover {
+    background: #263244;
+}
+
+/* =========================================
+   SUBMITTED RATING
+========================================= */
+
+.submitted-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+}
+
+.filled-star {
+    color: #ca8a04;
+}
+
+.empty-star {
+    color: #d1d5db;
+}
+
+.submitted-rating small {
+    color: var(--rides-muted);
+    font-size: 10px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.rides-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 320px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: #fff3c4;
+    color: #927000;
+    font-size: 29px;
+}
+
+.rides-empty h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rides-empty p {
+    max-width: 340px;
+    color: var(--rides-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.rides-empty .rides-primary-btn {
+    margin-top: 8px;
+}
+
+/* =========================================
+   CANCELLATION DIALOG
+========================================= */
+
+.cancel-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 28px;
+    overflow-y: auto;
+    border: 1px solid var(--rides-border);
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--rides-dark);
+    box-shadow: 0 20px 60px #00000020;
+}
+
+.cancel-dialog::backdrop {
+    background: #11182780;
+    backdrop-filter: blur(3px);
+}
+
+.cancel-dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 21px;
+}
+
+.cancel-dialog h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.cancel-dialog p {
+    margin-top: 12px;
+    color: var(--rides-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cancel-dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.keep-ride-btn,
+.confirm-cancel-btn {
+    min-height: 45px;
+    padding: 12px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.keep-ride-btn {
+    border: 1px solid var(--rides-border);
+    background: #ffffff;
+    color: var(--rides-dark);
+}
+
+.keep-ride-btn:hover {
+    background: var(--rides-surface);
+}
+
+.confirm-cancel-btn {
+    border: 1px solid #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.confirm-cancel-btn:hover {
+    background: #b91c1c;
+}
+
+/* Keyboard Accessibility */
+
+.rides-page button:focus-visible,
+.rides-page a:focus-visible {
+    outline: 3px solid #b58a00;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .ride-stat-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .ride-stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .ride-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rides-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .ride-search {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .rides-history {
+        padding: 17px;
+    }
+
+    .ride-card-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .ride-details {
+        padding-top: 18px;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--rides-border);
+    }
+
+    .ride-card-header,
+    .ride-card-footer {
+        padding: 16px 20px;
+    }
+
+    .ride-filters {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .filter-btn {
+        flex: 1;
+    }
+
+    .ride-search input {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .rides-heading h2 {
+        font-size: 26px;
+    }
+
+    .ride-statistics {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .ride-stat-card {
+        padding: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .ride-stat-card h3 {
+        font-size: 24px;
+    }
+
+    .ride-stat-card p {
+        font-size: 11px;
+    }
+
+    .rides-history {
+        padding: 12px;
+    }
+
+    .rides-history-heading h2 {
+        font-size: 18px;
+    }
+
+    .rides-history-heading p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .ride-card-header,
+    .ride-card-body,
+    .ride-card-footer {
+        padding: 15px;
+    }
+
+    .ride-car-icon {
+        display: none;
+    }
+
+    .ride-identity p {
+        font-size: 10px;
+    }
+
+    .ride-status {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+
+    .ride-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ride-actions {
+        width: 100%;
+    }
+
+    .ride-actions > a,
+    .ride-actions > form {
+        flex: 1;
+    }
+
+    .ride-actions form button {
+        width: 100%;
+    }
+
+    .ride-actions > a {
+        font-size: 11px !important;
+        padding: 10px;
+    }
+
+    .filter-btn {
+        font-size: 11px;
+        padding: 9px 11px;
+    }
+
+    .rides-primary-btn {
+        padding: 11px 13px;
+        font-size: 11px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rides-page *,
+    .rides-page *::before,
+    .rides-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+/* Always show ride information */
+
+.rides-page .ride-list > .ride-card {
+    display: block;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.rides-page .ride-card-header,
+.rides-page .ride-card-body,
+.rides-page .ride-card-footer,
+.rides-page .ride-details,
+.rides-page .ride-actions {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.rides-page .ride-card-body {
+    display: grid;
+}
+
+.rides-page .ride-card-footer,
+.rides-page .ride-actions,
+.rides-page .ride-details {
+    display: flex;
+}

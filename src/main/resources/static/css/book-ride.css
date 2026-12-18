@@ -1,0 +1,933 @@
+/* =========================================
+   RIDEX BOOKING PAGE
+========================================= */
+
+.booking-page {
+    --booking-primary: #111827;
+    --booking-accent: #ffd43b;
+    --booking-border: #e5e7eb;
+    --booking-muted: #64748b;
+    --booking-surface: #f5f6f8;
+    --booking-white: #ffffff;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.booking-page .booking-heading {
+    margin-bottom: 28px;
+}
+
+.booking-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #927000;
+}
+
+.booking-heading h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    line-height: 1.3;
+}
+
+.booking-heading p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--booking-muted);
+}
+
+.booking-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border: 1px solid var(--booking-border);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.booking-back-link:hover {
+    background: var(--booking-surface);
+}
+
+
+/* =========================================
+   BOOKING GRID
+========================================= */
+
+.map-booking-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr);
+
+    gap: 22px;
+    align-items: start;
+}
+
+.booking-page .booking-panel,
+.booking-page .map-card {
+    min-width: 0;
+    margin-bottom: 0;
+    padding: 25px;
+    border: 1px solid var(--booking-border);
+    border-radius: 16px;
+    background: var(--booking-white);
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.booking-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.step-number {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    background: #fff3c4;
+    color: var(--booking-primary);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-section-heading h2,
+.section-heading-text > strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.booking-section-heading p,
+.section-heading-text > small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--booking-muted);
+}
+
+
+/* =========================================
+   JOURNEY INPUTS
+========================================= */
+
+.journey-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.booking-input-group > label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.location-input {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    border: 1px solid var(--booking-border);
+    border-radius: 10px;
+    background: var(--booking-white);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.location-input:focus-within {
+    border-color: #b58a00;
+    box-shadow: 0 0 0 3px #ffd43b25;
+}
+
+.location-input > i {
+    margin-left: 14px;
+    width: 16px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 15px;
+}
+
+.pickup-icon {
+    color: #16a34a;
+}
+
+.destination-icon {
+    color: #dc2626;
+}
+
+.location-input input {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 11px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--booking-primary);
+    font: inherit;
+    font-size: 13px;
+}
+
+.location-input input:focus-visible {
+    outline: none;
+}
+
+.location-input input::placeholder {
+    color: #8791a1;
+}
+
+.search-btn {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    margin-right: 6px;
+    border: none;
+    border-radius: 8px;
+    background: var(--booking-surface);
+    color: var(--booking-primary);
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.search-btn:hover:not(:disabled) {
+    background: var(--booking-accent);
+}
+
+.search-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* =========================================
+   CURRENT LOCATION
+========================================= */
+
+.gps-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    min-height: 36px;
+    padding: 5px 0;
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.gps-btn:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.gps-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =========================================
+   LOCATION SEARCH RESULTS
+========================================= */
+
+.location-results {
+    max-height: 220px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--booking-border);
+    border-radius: 9px;
+    background: var(--booking-white);
+}
+
+.location-results:empty {
+    display: none;
+}
+
+.location-result {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 13px;
+    border: none;
+    border-bottom: 1px solid #eef0f3;
+    background: var(--booking-white);
+    color: #475569;
+    text-align: left;
+    font-size: 12px !important;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.location-result:last-child {
+    border-bottom: none;
+}
+
+.location-result:hover,
+.location-result:focus-visible {
+    background: #fffae8;
+    color: var(--booking-primary);
+}
+
+.location-result:focus-visible {
+    outline-offset: -3px;
+}
+
+
+/* =========================================
+   CALCULATE ROUTE BUTTON
+========================================= */
+
+.route-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: var(--booking-white);
+    color: var(--booking-primary);
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.route-btn:hover:not(:disabled) {
+    background: #fff8db;
+    border-color: #c59b00;
+}
+
+.route-btn:disabled {
+    background: var(--booking-surface);
+    color: var(--booking-muted);
+    cursor: wait;
+}
+
+.booking-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: var(--booking-border);
+}
+
+
+/* =========================================
+   VEHICLE SELECTION
+========================================= */
+
+.vehicle-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.vehicle-fieldset legend {
+    width: 100%;
+    padding: 0;
+}
+
+.map-vehicles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.map-vehicle {
+    position: relative;
+    display: block;
+    min-width: 0;
+    cursor: pointer;
+}
+
+/* Accessible radio button */
+
+.map-vehicle > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+}
+
+.vehicle-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 92px;
+    padding: 14px;
+    border: 1px solid var(--booking-border);
+    border-radius: 12px;
+    background: var(--booking-white);
+    transition: border-color 0.2s ease,
+                background 0.2s ease;
+}
+
+.vehicle-card:hover {
+    border-color: #b58a00;
+}
+
+.vehicle-card img {
+    display: block;
+    width: 75px;
+    height: 55px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.vehicle-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+}
+
+.vehicle-info > strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vehicle-info > small {
+    font-size: 10px;
+    color: var(--booking-muted);
+    line-height: 1.5;
+}
+
+.vehicle-fare {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vehicle-check {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+}
+
+.map-vehicle > input:checked + .vehicle-card {
+    background: #fffbeb;
+    border-color: #c59b00;
+}
+
+.map-vehicle > input:checked
++ .vehicle-card .vehicle-check {
+    border-color: var(--booking-primary);
+    background: var(--booking-primary);
+    box-shadow: inset 0 0 0 3px #fffbeb;
+}
+
+.map-vehicle > input:focus-visible + .vehicle-card {
+    outline: 3px solid #b58a00;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   BOOKING TIP
+========================================= */
+
+.booking-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 9px;
+    background: var(--booking-surface);
+    color: var(--booking-muted);
+}
+
+.booking-tip i {
+    margin-top: 3px;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.booking-tip p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   LEAFLET MAP
+========================================= */
+
+.map-container {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--booking-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eef1f4;
+}
+
+.booking-page #map {
+    width: 100%;
+    height: 400px;
+    z-index: 1;
+}
+
+.booking-page .leaflet-container {
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.booking-page .leaflet-control-zoom {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.booking-page .leaflet-control-zoom a {
+    color: #111827;
+}
+
+.booking-page .leaflet-control-attribution {
+    font-size: 10px;
+}
+
+.booking-page .leaflet-control-attribution a {
+    color: #2563eb;
+}
+
+.booking-page .map-attribution {
+    margin-top: 8px;
+    color: var(--booking-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   MAP STATUS MESSAGE
+========================================= */
+
+.booking-page .map-message {
+    min-height: 42px;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.map-message[data-status="success"] {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.map-message[data-status="error"] {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.map-message[data-status="loading"] {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+
+/* =========================================
+   ROUTE SUMMARY
+========================================= */
+
+.route-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.route-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--booking-border);
+    border-radius: 11px;
+    background: var(--booking-surface);
+}
+
+.route-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--booking-white);
+    color: #475569;
+    font-size: 16px;
+}
+
+.route-stat p {
+    color: var(--booking-muted);
+    font-size: 10px;
+}
+
+.route-stat h3 {
+    margin-top: 5px;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   ESTIMATED FARE
+========================================= */
+
+.fare-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.fare-box p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fare-box small {
+    display: block;
+    margin-top: 5px;
+    color: var(--booking-muted);
+    font-size: 10px;
+}
+
+.fare-box h2 {
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   CONFIRM BOOKING BUTTON
+========================================= */
+
+.booking-page .confirm-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 10px;
+    background: var(--booking-primary);
+    color: var(--booking-white);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.booking-page .confirm-btn:hover:not(:disabled) {
+    background: #263244;
+    transform: translateY(-1px);
+}
+
+.booking-page .confirm-btn:disabled {
+    background: #e5e7eb;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.confirm-btn .fa-arrow-right {
+    position: absolute;
+    right: 18px;
+    font-size: 13px;
+}
+
+.booking-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 17px;
+    color: var(--booking-muted);
+    font-size: 11px;
+}
+
+.booking-errors {
+    display: block !important;
+}
+
+.booking-errors p + p {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1500px) {
+
+    .booking-page #map {
+        height: 450px;
+    }
+
+}
+
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .booking-page .booking-panel,
+    .booking-page .map-card {
+        padding: 20px;
+    }
+
+    .vehicle-card {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .vehicle-card img {
+        width: 60px;
+    }
+
+    .route-stat {
+        padding: 12px;
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL LAPTOP
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    .map-booking-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-page #map {
+        height: 400px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+
+    .map-booking-layout {
+        gap: 18px;
+    }
+
+    .booking-page #map {
+        height: 350px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+    .map-booking-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-page #map {
+        height: 360px;
+    }
+
+    .booking-page .booking-panel,
+    .booking-page .map-card {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+
+    .booking-page .booking-heading {
+        margin-bottom: 22px;
+    }
+
+    .booking-heading h2 {
+        font-size: 26px;
+    }
+
+    .booking-heading p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .booking-back-link {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .booking-page .booking-panel,
+    .booking-page .map-card {
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .booking-section-heading {
+        margin-bottom: 20px;
+    }
+
+    .booking-section-heading h2,
+    .section-heading-text > strong {
+        font-size: 16px;
+    }
+
+    .location-input input {
+        font-size: 16px;
+    }
+
+    .vehicle-card {
+        padding: 12px 10px;
+        gap: 9px;
+        min-height: 82px;
+    }
+
+    .vehicle-card img {
+        width: 60px;
+        height: 45px;
+    }
+
+    .vehicle-info > strong {
+        font-size: 13px;
+    }
+
+    .vehicle-info > small {
+        font-size: 10px;
+    }
+
+    .vehicle-fare {
+        font-size: 12px;
+    }
+
+    .vehicle-check {
+        width: 15px;
+        height: 15px;
+    }
+
+    .booking-page #map {
+        height: 300px;
+    }
+
+    .route-stat {
+        padding: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .route-stat h3 {
+        font-size: 18px;
+    }
+
+    .fare-box h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .booking-back-link span {
+        display: none;
+    }
+
+    .booking-page .booking-panel,
+    .booking-page .map-card {
+        padding: 13px;
+    }
+
+    .vehicle-card img {
+        width: 45px;
+    }
+
+    .vehicle-card {
+        gap: 7px;
+    }
+
+    .vehicle-check {
+        width: 13px;
+        height: 13px;
+    }
+
+    .booking-page #map {
+        height: 270px;
+    }
+
+}

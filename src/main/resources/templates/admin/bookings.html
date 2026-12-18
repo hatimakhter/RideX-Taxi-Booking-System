@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/admin-layout :: layout(
+      'bookings',
+      'Booking Management',
+      'Monitor all taxi booking requests',
+      ~{::section#pageContent})}">
+
+<body>
+
+<section id="pageContent">
+
+    <section class="banner">
+
+        <div>
+
+            <small>RIDE MANAGEMENT</small>
+
+            <h2>All Bookings</h2>
+
+            <p>Monitor ride requests and booking history.</p>
+
+        </div>
+
+        <i class="fa-solid fa-route"></i>
+
+    </section>
+
+    <div class="stats">
+
+        <article class="stat">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+            <div>
+
+                <p>Total Bookings</p>
+
+                <strong th:text="${#lists.size(bookings)}">
+                    0
+                </strong>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <section class="card" data-records>
+
+        <h2>Booking Records</h2>
+
+        <div class="toolbar">
+
+            <label class="search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       data-search
+                       aria-label="Search bookings"
+                       placeholder="Search bookings...">
+
+            </label>
+
+            <select data-filter="status"
+                    aria-label="Booking status">
+
+                <option value="">All Status</option>
+                <option value="PENDING">Pending</option>
+                <option value="ACCEPTED">Accepted</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+
+            </select>
+
+            <select data-filter="vehicle"
+                    aria-label="Vehicle type">
+
+                <option value="">All Vehicles</option>
+                <option value="MINI">Mini</option>
+                <option value="SEDAN">Sedan</option>
+                <option value="SUV">SUV</option>
+
+            </select>
+
+            <button type="button" data-reset>
+                Reset
+            </button>
+
+        </div>
+
+        <p class="muted" data-count aria-live="polite"></p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Driver</th>
+                    <th>Pickup</th>
+                    <th>Destination</th>
+                    <th>Vehicle</th>
+                    <th>Distance</th>
+                    <th>Fare</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="ride : ${bookings}"
+                    th:data-status="${ride.status.name()}"
+                    th:data-vehicle="${ride.vehicleType.name()}">
+
+                    <td th:text="|#RX${ride.id}|"></td>
+
+                    <td th:text="${ride.customer.name}"></td>
+
+                    <td th:text="${ride.driver != null
+                        ? ride.driver.name : 'Not Assigned'}">
+                    </td>
+
+                    <td th:text="${ride.pickupLocation}"></td>
+
+                    <td th:text="${ride.dropLocation}"></td>
+
+                    <td th:text="${ride.vehicleType}"></td>
+
+                    <td th:text="|${ride.distance} KM|"></td>
+
+                    <td class="amount"
+                        th:text="|₹${#numbers.formatDecimal(ride.fare,1,2)}|">
+                    </td>
+
+                    <td th:text="${ride.bookingTime != null
+                        ? #temporals.format(
+                            ride.bookingTime,'dd MMM yyyy, HH:mm')
+                        : '-'}">
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${ride.status.name()}"
+                              th:text="${ride.status.name()}">
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="empty" data-empty hidden>
+            No matching bookings found.
+        </div>
+
+        <div class="pagination">
+
+            <button type="button" data-prev>Previous</button>
+
+            <span data-page></span>
+
+            <button type="button" data-next>Next</button>
+
+        </div>
+
+    </section>
+
+</section>
+
+</body>
+</html>

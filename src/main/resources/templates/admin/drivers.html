@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/admin-layout :: layout(
+      'drivers',
+      'Manage Drivers',
+      'Manage registered drivers and vehicles',
+      ~{::section#pageContent})}">
+
+<body>
+
+<section id="pageContent">
+
+    <section class="banner">
+
+        <div>
+
+            <small>DRIVER MANAGEMENT</small>
+
+            <h2>Manage Drivers</h2>
+
+            <p>Monitor driver accounts, vehicles and availability.</p>
+
+        </div>
+
+        <i class="fa-solid fa-car"></i>
+
+    </section>
+
+    <div class="stats">
+
+        <article class="stat">
+
+            <i class="fa-solid fa-users"></i>
+
+            <div>
+
+                <p>Registered Drivers</p>
+
+                <strong th:text="${#lists.size(drivers)}">
+                    0
+                </strong>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <section class="card" data-records>
+
+        <h2>All Drivers</h2>
+
+        <div class="toolbar">
+
+            <label class="search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       data-search
+                       aria-label="Search drivers"
+                       placeholder="Search drivers or vehicles...">
+
+            </label>
+
+            <select data-filter="status"
+                    aria-label="Account status">
+
+                <option value="">All Accounts</option>
+                <option value="ACTIVE">Active</option>
+                <option value="DISABLED">Disabled</option>
+
+            </select>
+
+            <select data-filter="availability"
+                    aria-label="Driver availability">
+
+                <option value="">All Availability</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="UNAVAILABLE">Unavailable</option>
+                <option value="INCOMPLETE">Incomplete Profile</option>
+
+            </select>
+
+            <button type="button" data-reset>
+                Reset
+            </button>
+
+        </div>
+
+        <p class="muted" data-count aria-live="polite"></p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Driver</th>
+                    <th>Phone</th>
+                    <th>License</th>
+                    <th>Vehicle Number</th>
+                    <th>Vehicle Model</th>
+                    <th>Vehicle Type</th>
+                    <th>Availability</th>
+                    <th>Account</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="driver : ${drivers}"
+                    th:with="profile=${profiles[driver.id]}"
+                    th:data-status="${driver.enabled
+                        ? 'ACTIVE' : 'DISABLED'}"
+                    th:data-availability="${profile == null
+                        ? 'INCOMPLETE'
+                        : (profile.available
+                        ? 'AVAILABLE' : 'UNAVAILABLE')}">
+
+                    <td th:text="${driver.id}"></td>
+
+                    <td>
+
+                        <strong th:text="${driver.name}">
+                        </strong>
+
+                        <small th:text="${driver.email}">
+                        </small>
+
+                    </td>
+
+                    <td th:text="${driver.phone}"></td>
+
+                    <td th:text="${profile != null
+                        ? profile.licenseNumber : 'Not Added'}">
+                    </td>
+
+                    <td th:text="${profile != null
+                        ? profile.vehicleNumber : 'Not Added'}">
+                    </td>
+
+                    <td th:text="${profile != null
+                        ? profile.vehicleModel : '-'}">
+                    </td>
+
+                    <td th:text="${profile != null
+                        ? profile.vehicleType : '-'}">
+                    </td>
+
+                    <td>
+
+                        <span th:if="${profile != null}"
+                              class="status"
+                              th:classappend="${profile.available
+                                  ? 'ACTIVE' : 'PENDING'}"
+                              th:text="${profile.available
+                                  ? 'Available' : 'Unavailable'}">
+                        </span>
+
+                        <span th:if="${profile == null}"
+                              class="status PENDING">
+                            Incomplete Profile
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${driver.enabled
+                                  ? 'ACTIVE' : 'DISABLED'}"
+                              th:text="${driver.enabled
+                                  ? 'Active' : 'Disabled'}">
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <form method="post"
+                              th:action="@{/admin/users/{id}/status(id=${driver.id})}"
+                              data-account-action>
+
+                            <input type="hidden"
+                                   name="enabled"
+                                   th:value="${!driver.enabled}">
+
+                            <input type="hidden"
+                                   name="page"
+                                   value="drivers">
+
+                            <button type="submit"
+                                    th:classappend="${driver.enabled
+                                        ? 'danger' : 'enable'}"
+                                    th:text="${driver.enabled
+                                        ? 'Disable' : 'Enable'}">
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="empty" data-empty hidden>
+            No matching drivers found.
+        </div>
+
+        <div class="pagination">
+
+            <button type="button" data-prev>Previous</button>
+
+            <span data-page></span>
+
+            <button type="button" data-next>Next</button>
+
+        </div>
+
+    </section>
+
+</section>
+
+</body>
+</html>

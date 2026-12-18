@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Rides | RideX</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/driver-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/driver-rides.css}">
+</head>
+
+<body class="driver-dashboard driver-rides-page">
+
+<div class="dashboard-layout">
+
+    <div class="desktop-sidebar">
+        <aside th:replace="~{fragments/driver-sidebar :: sidebar('available')}">
+        </aside>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+                    <h2>Available Rides</h2>
+                    <p>Find and accept new ride requests</p>
+                </div>
+
+            </div>
+
+            <a th:href="@{/driver/available-rides}"
+               class="primary-btn">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </a>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Messages -->
+
+            <div class="alert success"
+                 role="status"
+                 th:if="${success}"
+                 th:text="${success}">
+            </div>
+
+            <div class="alert error"
+                 role="alert"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+            <!-- Banner -->
+
+            <section class="rides-banner">
+
+                <div>
+                    <span class="eyebrow">RIDE REQUESTS</span>
+                    <h1>Find your next journey</h1>
+                    <p>Explore ride requests that match your vehicle.</p>
+                </div>
+
+                <div class="banner-count">
+                    <strong th:text="${#lists.size(bookings)}">0</strong>
+                    <small>Available Rides</small>
+                </div>
+
+            </section>
+
+            <!-- Empty State -->
+
+            <section class="content-card empty-state"
+                     th:if="${#lists.isEmpty(bookings)}">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+
+                <h3>No available rides</h3>
+
+                <p>
+                    Make sure you are online and your vehicle
+                    profile is complete. New requests may
+                    become available later.
+                </p>
+
+                <a th:href="@{/driver/dashboard}" class="dark-btn">
+                    Go to Dashboard
+                </a>
+
+            </section>
+
+            <!-- Search and Cards -->
+
+            <section th:unless="${#lists.isEmpty(bookings)}">
+
+                <div class="rides-toolbar">
+
+                    <div>
+                        <h2>New Ride Requests</h2>
+
+                        <p id="rideCount" aria-live="polite"
+                           th:text="|${#lists.size(bookings)} rides available|">
+                        </p>
+                    </div>
+
+                    <div class="ride-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="search"
+                               id="rideSearch"
+                               aria-label="Search rides"
+                               placeholder="Search location or ride ID">
+
+                    </div>
+
+                </div>
+
+                <div class="available-grid">
+
+                    <article class="driver-ride-card"
+                             th:each="ride : ${bookings}"
+                             th:data-status="${ride.status.name()}">
+
+                        <div class="driver-ride-header">
+
+                            <div class="ride-identity">
+
+                                <div class="ride-icon">
+                                    <i class="fa-solid fa-car-side"></i>
+                                </div>
+
+                                <div>
+                                    <h3 th:text="|#RX-${ride.id}|"></h3>
+
+                                    <small>New ride request</small>
+                                </div>
+
+                            </div>
+
+                            <span class="ride-status PENDING">
+                                <span class="status-dot"></span>
+                                PENDING
+                            </span>
+
+                        </div>
+
+                        <!-- Route -->
+
+                        <div class="driver-route">
+
+                            <div class="route-location">
+
+                                <i class="fa-solid fa-circle-dot pickup-icon"></i>
+
+                                <div>
+                                    <small>Pickup Location</small>
+                                    <p th:text="${ride.pickupLocation}"></p>
+                                </div>
+
+                            </div>
+
+                            <div class="route-location">
+
+                                <i class="fa-solid fa-location-dot drop-icon"></i>
+
+                                <div>
+                                    <small>Destination</small>
+                                    <p th:text="${ride.dropLocation}"></p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Ride Details -->
+
+                        <div class="driver-ride-details">
+
+                            <div>
+                                <i class="fa-solid fa-car"></i>
+                                <span th:text="${ride.vehicleType}"></span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-route"></i>
+                                <span th:text="|${ride.distance} km|"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="available-fare">
+
+                            <small>Ride Fare</small>
+
+                            <h2 th:text="|₹${#numbers.formatDecimal(ride.fare, 1, 2)}|">
+                            </h2>
+
+                        </div>
+
+                        <!-- Accept Ride -->
+
+                        <form th:action="@{/driver/accept/{id}(id=${ride.id})}"
+                              method="post"
+                              data-ride-action
+                              data-confirm="Do you want to accept this ride?">
+
+                            <button type="submit"
+                                    class="primary-btn accept-btn">
+
+                                <i class="fa-solid fa-check"></i>
+                                Accept Ride
+
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                </div>
+
+                <div class="content-card empty-state"
+                     id="noMatchingRides"
+                     hidden>
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>No matching rides</h3>
+
+                    <p>Try searching with another location.</p>
+
+                    <button type="button"
+                            class="dark-btn"
+                            id="clearRideFilters">
+                        Clear Search
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Mobile Sidebar -->
+
+<dialog class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Driver navigation">
+
+    <button type="button"
+            class="menu-close"
+            id="closeMenu"
+            aria-label="Close navigation">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <aside th:replace="~{fragments/driver-sidebar :: sidebar('available')}">
+    </aside>
+
+</dialog>
+
+<script th:src="@{/js/driver-dashboard.js}" defer></script>
+<script th:src="@{/js/driver-rides.js}" defer></script>
+
+</body>
+</html>

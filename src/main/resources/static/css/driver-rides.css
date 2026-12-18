@@ -1,0 +1,604 @@
+
+/* ========================================
+   RIDEX DRIVER RIDE MANAGEMENT
+======================================== */
+
+.driver-rides-page [hidden] {
+    display: none !important;
+}
+
+/* Banner */
+
+.rides-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px;
+    margin-bottom: 27px;
+    border-radius: 14px;
+    background: #111827;
+    color: #ffffff;
+}
+
+.rides-banner h1 {
+    font-size: clamp(24px, 3vw, 33px);
+    letter-spacing: -0.7px;
+}
+
+.rides-banner p {
+    margin-top: 12px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.banner-count {
+    min-width: 135px;
+    padding: 20px;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    background: #ffffff0d;
+    text-align: center;
+}
+
+.banner-count strong {
+    display: block;
+    color: #ffd43b;
+    font-size: 35px;
+    font-weight: 750;
+}
+
+.banner-count small {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+/* Introduction */
+
+.rides-intro {
+    margin-bottom: 25px;
+}
+
+.rides-intro h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+.rides-intro p {
+    margin-top: 9px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Toolbar */
+
+.rides-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.rides-toolbar h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rides-toolbar p {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ride-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 14px;
+    min-height: 45px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.ride-search i {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ride-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    color: #111827;
+}
+
+.ride-search:focus-within {
+    border-color: #eab308;
+    box-shadow: 0 0 0 3px #facc1526;
+}
+
+/* Filters */
+
+.ride-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.ride-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    min-height: 45px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+}
+
+.ride-filters select:focus {
+    outline: 2px solid #eab308;
+}
+
+.filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Available Ride Grid */
+
+.available-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 20px;
+}
+
+/* Shared Ride Card */
+
+.driver-ride-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    background: #ffffff;
+
+    /* Always visible without hover */
+
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.driver-ride-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.driver-ride-header .ride-icon {
+    width: 43px;
+    height: 43px;
+    background: #fff3c4;
+    color: #927000;
+    border: none;
+}
+
+.driver-ride-header .ride-identity h3 {
+    font-size: 14px;
+}
+
+.driver-ride-header .ride-status {
+    font-size: 10px;
+    padding: 8px 11px;
+}
+
+/* Route */
+
+.driver-route {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px 0;
+    min-width: 0;
+}
+
+.driver-route .route-location {
+    position: relative;
+    gap: 13px;
+}
+
+.driver-route .route-location > div {
+    min-width: 0;
+}
+
+.driver-route .route-location i {
+    width: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.driver-route .route-location small {
+    font-size: 11px;
+}
+
+.driver-route .route-location p {
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Vehicle and Distance */
+
+.driver-ride-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.driver-ride-details > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.driver-ride-details i {
+    color: #64748b;
+}
+
+/* Fare */
+
+.available-fare {
+    padding: 20px 0;
+    margin-top: auto;
+}
+
+.available-fare small,
+.history-fare small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.available-fare h2,
+.history-fare h2 {
+    margin-top: 8px;
+    color: #111827;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    overflow-wrap: anywhere;
+}
+
+.accept-btn {
+    width: 100%;
+    min-height: 45px;
+}
+
+/* My Rides */
+
+.driver-ride-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.history-card-body {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.8fr)
+        minmax(100px, 0.7fr)
+        minmax(110px, 0.7fr);
+    align-items: center;
+    gap: 25px;
+    padding: 22px 0;
+}
+
+.history-card-body .driver-route {
+    padding: 0;
+}
+
+.history-ride-info {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    min-width: 0;
+}
+
+.history-ride-info small {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.history-ride-info strong {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.history-ride-info i {
+    margin-right: 5px;
+}
+
+.history-fare {
+    min-width: 0;
+    text-align: right;
+}
+
+/* Card Footer */
+
+.history-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.driver-ride-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.payment-information {
+    min-width: 0;
+}
+
+/* Payment Status */
+
+.payment-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.payment-label.paid {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.payment-label.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.payment-label.unpaid {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.payment-label.neutral {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Action Buttons */
+
+.ride-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+    cursor: pointer;
+}
+
+.start-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.start-btn:hover {
+    background: #1d4ed8;
+}
+
+.complete-btn {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.complete-btn:hover {
+    background: #166534;
+}
+
+.cash-confirm-btn {
+    background: #ffd43b;
+    color: #111827;
+}
+
+.cash-confirm-btn:hover {
+    background: #facc15;
+}
+
+.action-message {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.action-message.payment-received {
+    color: #15803d;
+    font-weight: 600;
+}
+
+/* Filter Empty State */
+
+#noMatchingRides {
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1250px) {
+
+    .ride-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-card-body {
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .history-card-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-card-body .driver-route {
+        grid-column: 1 / -1;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .history-ride-info {
+        gap: 12px;
+    }
+
+    .history-fare h2 {
+        font-size: 23px;
+    }
+
+    .rides-toolbar .ride-search {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .rides-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 23px;
+    }
+
+    .banner-count {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+    }
+
+    .banner-count strong {
+        font-size: 27px;
+    }
+
+    .banner-count small {
+        margin-top: 0;
+    }
+
+    .rides-intro h1 {
+        font-size: 23px;
+    }
+
+    .driver-ride-card {
+        padding: 17px;
+    }
+
+    .available-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ride-filters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .history-card-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .driver-ride-actions,
+    .driver-ride-actions form,
+    .ride-action-btn {
+        width: 100%;
+    }
+
+    .driver-rides-page .topbar .primary-btn {
+        min-height: 37px;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .history-card-body {
+        grid-template-columns: 1fr;
+    }
+
+    .history-fare {
+        text-align: left;
+    }
+
+}

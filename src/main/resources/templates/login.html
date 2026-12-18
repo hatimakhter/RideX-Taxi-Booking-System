@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | RideX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-layout">
+
+        <!-- Form Section -->
+        <section class="auth-form-section">
+
+            <header class="auth-header">
+
+                <a th:href="@{/}" class="auth-logo">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-car"></i>
+                    </span>
+                    Ride<span>X.</span>
+                </a>
+
+                <a th:href="@{/}" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Home</span>
+                </a>
+
+            </header>
+
+            <div class="auth-form-container">
+
+                <div class="auth-heading">
+                    <h1>Welcome back.</h1>
+                    <p>Enter your details to sign in to your account.</p>
+                </div>
+
+                <!-- Registration Success -->
+                <div class="auth-alert success"
+                     th:if="${param.registered}"
+                     role="status">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        Registration successful. Please sign in.
+                    </span>
+
+                </div>
+
+                <!-- Login Error -->
+                <div class="auth-alert error"
+                     th:if="${param.error}"
+                     role="alert">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span>
+                        Invalid email or password, or account unavailable.
+                    </span>
+
+                </div>
+
+                <!-- Logout Success -->
+                <div class="auth-alert success"
+                     th:if="${param.logout}"
+                     role="status">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        You have been logged out successfully.
+                    </span>
+
+                </div>
+
+                <!-- Invalid Session -->
+                <div class="auth-alert error"
+                     th:if="${param.accountInvalid}"
+                     role="alert">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Your session is no longer valid.
+                        Please sign in again or contact support.
+                    </span>
+
+                </div>
+
+                <!-- Login Form -->
+                <form th:action="@{/login}"
+                      method="post"
+                      id="loginForm"
+                      class="auth-form"
+                      data-auth-form>
+
+                    <!-- Email -->
+                    <div class="input-group">
+
+                        <label for="email">Email address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope field-icon"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="you@example.com"
+                                   autocomplete="username"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="input-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock field-icon"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-password-toggle="password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                    aria-controls="password">
+
+                                <i class="fa-regular fa-eye"
+                                   aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                            id="loginButton"
+                            class="auth-submit-btn"
+                            data-loading-text="Signing in...">
+
+                        <span>Sign in</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a th:href="@{/register}">Create an account</a>
+                </p>
+
+                <div class="security-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>Protected account access</span>
+
+                </div>
+
+            </div>
+
+            <footer class="auth-footer">
+                &copy; RideX. All rights reserved.
+            </footer>
+
+        </section>
+
+        <!-- Brand Section -->
+        <aside class="auth-brand-section">
+
+            <div class="brand-content">
+
+                <span class="brand-eyebrow">
+                    <span class="brand-dot"></span>
+                    MOVE WITH RIDEX
+                </span>
+
+                <h2>
+                    Your ride.<br>
+                    Your way.
+                </h2>
+
+                <p>
+                    Getting there should be simple.
+                    Enjoy a smarter way to book your next ride.
+                </p>
+
+                <div class="brand-image">
+
+                    <div class="image-shape"></div>
+
+                    <img th:src="@{/images/taxi.png}"
+                         alt="RideX taxi">
+
+                </div>
+
+                <div class="brand-benefits">
+
+                    <div class="brand-benefit">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Easy booking</span>
+                    </div>
+
+                    <div class="brand-benefit">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Simple payments</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <script th:src="@{/js/auth.js}" defer></script>
+
+</body>
+</html>

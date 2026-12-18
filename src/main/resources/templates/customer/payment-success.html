@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful | RideX</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/customer-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/payment-success.css}">
+</head>
+
+<body class="customer-dashboard receipt-page">
+
+<div class="dashboard-layout">
+
+    <div class="desktop-sidebar">
+        <aside th:replace="~{fragments/customer-sidebar :: sidebar('transactions')}">
+        </aside>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        id="menuBtn"
+                        class="menu-toggle"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a th:href="@{/}" class="mobile-logo">
+                    Ride<span>X.</span>
+                </a>
+
+                <div class="page-heading">
+                    <h1>Payment Receipt</h1>
+                    <p>View your completed payment</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <section class="receipt-container">
+
+                <article class="receipt-card">
+
+                    <div class="receipt-success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <h2>Payment successful!</h2>
+
+                    <p class="receipt-subtitle">
+                        Thank you for riding with RideX.
+                    </p>
+
+                    <div class="receipt-amount"
+                         th:text="|₹${#numbers.formatDecimal(payment.amount, 1, 2)}|">
+                    </div>
+
+                    <span class="receipt-paid">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Payment completed
+                    </span>
+
+                    <div class="receipt-details">
+
+                        <div class="receipt-row">
+                            <span>Transaction ID</span>
+                            <strong th:text="|#TXN${payment.id}|">
+                            </strong>
+                        </div>
+
+                        <div class="receipt-row">
+                            <span>Ride ID</span>
+                            <strong th:text="|#RX${payment.booking.id}|">
+                            </strong>
+                        </div>
+
+                        <div class="receipt-row">
+                            <span>Payment method</span>
+                            <strong th:text="${payment.paymentMethod}">
+                            </strong>
+                        </div>
+
+                        <div class="receipt-row">
+                            <span>Payment status</span>
+                            <strong class="paid-text">Paid</strong>
+                        </div>
+
+                        <div class="receipt-row"
+                             th:if="${payment.razorpayPaymentId != null}">
+
+                            <span>Razorpay Payment ID</span>
+
+                            <strong th:text="${payment.razorpayPaymentId}">
+                            </strong>
+
+                        </div>
+
+                        <div class="receipt-row"
+                             th:if="${payment.paidAt != null}">
+
+                            <span>Payment date</span>
+
+                            <strong th:text="${#temporals.format(
+                                payment.paidAt,
+                                'dd MMM yyyy, hh:mm a')}">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <a th:href="@{/customer/invoice/download/{id}(id=${payment.id})}"
+                       class="receipt-download">
+
+                        <i class="fa-solid fa-download"></i>
+                        Download invoice
+
+                    </a>
+
+                    <div class="receipt-actions">
+
+                        <a th:href="@{/customer/my-rides}"
+                           class="receipt-secondary">
+
+                            <i class="fa-solid fa-car"></i>
+                            My Rides
+
+                        </a>
+
+                        <a th:href="@{/customer/payment/transactions}"
+                           class="receipt-primary">
+
+                            <i class="fa-solid fa-wallet"></i>
+                            Transactions
+
+                        </a>
+
+                    </div>
+
+                    <div class="receipt-secure">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Payment verified by RideX
+                    </div>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<dialog id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Navigation menu">
+
+    <button type="button"
+            id="closeMenu"
+            class="menu-close"
+            aria-label="Close navigation">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <aside th:replace="~{fragments/customer-sidebar :: sidebar('transactions')}">
+    </aside>
+
+</dialog>
+
+<script th:src="@{/js/customer-dashboard.js}" defer></script>
+
+</body>
+</html>

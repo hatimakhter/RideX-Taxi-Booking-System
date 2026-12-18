@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | RideX</title>
+
+    <!-- CSRF Protection -->
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/customer-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/payment.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/customer-payment.css}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="customer-dashboard payment-page">
+
+<div class="dashboard-layout">
+
+    <!-- Desktop Sidebar -->
+    <div class="desktop-sidebar">
+        <aside th:replace="~{fragments/customer-sidebar :: sidebar('rides')}">
+        </aside>
+    </div>
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        id="menuBtn"
+                        class="menu-btn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <a th:href="@{/}"
+                   class="mobile-logo">
+                    Ride<span>X.</span>
+                </a>
+
+                <div class="page-heading">
+                    <h1>Payment</h1>
+                    <p>Complete your ride payment</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <a th:href="@{/customer/my-rides}"
+                   class="checkout-back">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>My Rides</span>
+
+                </a>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content checkout-content">
+
+            <!-- Breadcrumb -->
+            <nav class="checkout-breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <a th:href="@{/customer/dashboard}">
+                    Dashboard
+                </a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <a th:href="@{/customer/my-rides}">
+                    My Rides
+                </a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <span>Payment</span>
+
+            </nav>
+
+            <!-- Heading -->
+            <div class="checkout-heading">
+
+                <div>
+
+                    <span class="checkout-eyebrow">
+                        RIDEX CHECKOUT
+                    </span>
+
+                    <h1 th:text="${paid
+                        ? 'Payment completed'
+                        : 'Complete your payment'}">
+                    </h1>
+
+                    <p th:text="${paid
+                        ? 'Your ride payment has been completed.'
+                        : 'Choose a payment method to complete your ride.'}">
+                    </p>
+
+                </div>
+
+                <div class="checkout-secure-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure Checkout
+                </div>
+
+            </div>
+
+            <!-- Payment Messages -->
+            <div id="paymentMessage"
+                 class="payment-message"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <div class="payment-layout">
+
+                <!-- ==========================
+                     RIDE SUMMARY
+                =========================== -->
+
+                <section class="payment-card ride-summary-card">
+
+                    <div class="checkout-card-heading">
+
+                        <h2>Ride Summary</h2>
+
+                        <span class="ride-completed-badge">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Completed
+                        </span>
+
+                    </div>
+
+                    <!-- Vehicle -->
+                    <div class="summary-vehicle">
+
+                        <img th:src="@{/images/{file}
+                            (file=${#strings.toLowerCase(
+                            booking.vehicleType.name()) + '.png'})}"
+                             alt="Booked vehicle">
+
+                        <div>
+
+                            <h3 th:text="${booking.vehicleType}">
+                            </h3>
+
+                            <p th:text="|Ride #RX${booking.id}|">
+                            </p>
+
+                            <small th:if="${booking.bookingTime != null}"
+                                   th:text="${#temporals.format(
+                                   booking.bookingTime,
+                                   'dd MMM yyyy, hh:mm a')}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Route -->
+                    <div class="summary-route">
+
+                        <div class="route-point">
+
+                            <span class="checkout-route-icon pickup">
+                                <i class="fa-solid fa-circle"></i>
+                            </span>
+
+                            <div>
+                                <small>Pickup location</small>
+
+                                <p th:text="${booking.pickupLocation}">
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="route-point">
+
+                            <span class="checkout-route-icon drop">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+
+                            <div>
+                                <small>Destination</small>
+
+                                <p th:text="${booking.dropLocation}">
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Trip Details -->
+                    <div class="checkout-trip-details">
+
+                        <div class="trip-detail">
+
+                            <i class="fa-solid fa-road"></i>
+
+                            <span>Distance</span>
+
+                            <strong th:text="|${booking.distance} km|">
+                            </strong>
+
+                        </div>
+
+                        <div class="trip-detail">
+
+                            <i class="fa-solid fa-car-side"></i>
+
+                            <span>Vehicle</span>
+
+                            <strong th:text="${booking.vehicleType}">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Fare -->
+                    <div class="fare-breakdown">
+
+                        <div class="fare-row">
+
+                            <span>Ride fare</span>
+
+                            <strong th:text="|₹${#numbers.formatDecimal(
+                                booking.fare, 1, 2)}|">
+                            </strong>
+
+                        </div>
+
+                        <div class="fare-total">
+
+                            <span>Total ride fare</span>
+
+                            <strong th:text="|₹${#numbers.formatDecimal(
+                                booking.fare, 1, 2)}|">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ==========================
+                     PAYMENT METHODS
+                =========================== -->
+
+                <section class="payment-card checkout-method-card">
+
+                    <div th:unless="${paid}"
+                         id="paymentContainer"
+                         th:data-booking-id="${booking.id}"
+                         th:data-fare="${booking.fare}">
+
+                        <h2>Payment Method</h2>
+
+                        <p class="payment-subtitle">
+                            Select your preferred payment option.
+                        </p>
+
+                        <fieldset class="payment-method-group">
+
+                            <legend class="checkout-sr-only">
+                                Choose payment method
+                            </legend>
+
+                            <!-- Online Payment -->
+                            <label class="payment-option">
+
+                                <input type="radio"
+                                       name="paymentMethod"
+                                       value="ONLINE"
+                                       checked>
+
+                                <div class="payment-option-content">
+
+                                    <div class="payment-icon online-icon">
+                                        <i class="fa-solid fa-credit-card"></i>
+                                    </div>
+
+                                    <div class="payment-option-description">
+
+                                        <h3>Online Payment</h3>
+
+                                        <p>UPI, cards and net banking</p>
+
+                                        <small class="razorpay-label">
+                                            Powered by Razorpay
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </label>
+
+                            <!-- Cash Payment -->
+                            <label class="payment-option">
+
+                                <input type="radio"
+                                       name="paymentMethod"
+                                       value="CASH">
+
+                                <div class="payment-option-content">
+
+                                    <div class="payment-icon cash-icon">
+                                        <i class="fa-solid fa-money-bill-wave"></i>
+                                    </div>
+
+                                    <div class="payment-option-description">
+
+                                        <h3>Cash Payment</h3>
+
+                                        <p>Pay directly to your driver</p>
+
+                                    </div>
+
+                                </div>
+
+                            </label>
+
+                        </fieldset>
+
+                        <!-- Payment Information -->
+                        <div class="payment-method-note">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <p id="paymentMethodNote">
+                                You will be redirected to Razorpay
+                                Checkout to complete your payment.
+                            </p>
+
+                        </div>
+
+                        <!-- Total Payable -->
+                        <div class="checkout-payable">
+
+                            <div>
+                                <span>Total payable</span>
+                                <small>Amount in INR</small>
+                            </div>
+
+                            <strong th:text="|₹${#numbers.formatDecimal(
+                                booking.fare, 1, 2)}|">
+                            </strong>
+
+                        </div>
+
+                        <!-- Payment Button -->
+                        <button type="button"
+                                id="payButton"
+                                class="payment-btn"
+                                disabled>
+
+                            <i id="payButtonIcon"
+                               class="fa-solid fa-lock">
+                            </i>
+
+                            <span id="payButtonText"
+                                  th:text="|Pay ₹${#numbers.formatDecimal(
+                                  booking.fare, 1, 2)}|">
+                            </span>
+
+                        </button>
+
+                        <div class="secure-payment">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            <span id="securePaymentText">
+                                Online payments powered by Razorpay
+                            </span>
+
+                        </div>
+
+                        <p class="test-mode-text"
+                           id="testModeText">
+
+                            <i class="fa-solid fa-flask"></i>
+
+                            Razorpay Test Mode — No real money charged.
+
+                        </p>
+
+                        <noscript>
+                            <p class="payment-message error">
+                                Enable JavaScript to complete your payment.
+                            </p>
+                        </noscript>
+
+                    </div>
+
+                    <!-- ==========================
+                         ALREADY PAID
+                    =========================== -->
+
+                    <div th:if="${paid}" class="paid-state">
+
+                        <div class="checkout-success-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <h2>Payment Completed</h2>
+
+                        <p>This ride has already been paid.</p>
+
+                        <div class="checkout-paid-amount"
+                             th:text="|₹${#numbers.formatDecimal(
+                             booking.fare, 1, 2)}|">
+                        </div>
+
+                        <span class="checkout-paid-label">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Paid successfully
+                        </span>
+
+                        <div class="checkout-paid-actions">
+
+                            <a th:href="@{/customer/payment/transactions}"
+                               class="primary-btn">
+
+                                <i class="fa-solid fa-receipt"></i>
+                                View Transactions
+
+                            </a>
+
+                            <a th:href="@{/customer/my-rides}"
+                               class="checkout-secondary-btn">
+
+                                Back to My Rides
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="checkout-footer">
+                <p>© 2026 RideX. All rights reserved.</p>
+                <span>Ride smarter. Travel better.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Mobile Sidebar -->
+<dialog id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Navigation menu">
+
+    <button type="button"
+            id="closeMenu"
+            class="menu-close"
+            aria-label="Close navigation">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/customer-sidebar :: sidebar('rides')}">
+    </aside>
+
+</dialog>
+
+<!-- Scripts -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"
+        defer></script>
+
+<script th:src="@{/js/csrf.js}" defer></script>
+
+<script th:src="@{/js/payment.js}" defer></script>
+
+<script th:src="@{/js/customer-dashboard.js}" defer></script>
+
+</body>
+</html>

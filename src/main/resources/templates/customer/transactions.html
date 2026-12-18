@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transactions | RideX</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Customer Dashboard CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/customer-dashboard.css}">
+
+    <!-- Transactions CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/transactions.css}">
+
+</head>
+
+<body class="customer-dashboard transactions-page">
+
+<div class="dashboard-layout">
+
+    <!-- Desktop Sidebar -->
+    <div class="desktop-sidebar">
+
+        <aside th:replace="~{fragments/customer-sidebar :: sidebar('transactions')}">
+        </aside>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <!-- Mobile Hamburger -->
+                <button type="button"
+                        id="menuBtn"
+                        class="menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <!-- Mobile Logo -->
+                <a th:href="@{/customer/dashboard}"
+                   class="mobile-logo">
+
+                    Ride<span>X.</span>
+
+                </a>
+
+                <div class="page-heading">
+
+                    <h1>Transactions</h1>
+
+                    <p>Manage your ride payments</p>
+
+                </div>
+
+            </div>
+
+            <a th:href="@{/customer/my-rides}"
+               class="tx-back-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                My Rides
+
+            </a>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+            <!-- Introduction -->
+            <section class="tx-intro">
+
+                <h2>Payment overview</h2>
+
+                <p>
+                    Track your payments, view receipts
+                    and download invoices in one place.
+                </p>
+
+            </section>
+
+
+            <!-- Success Message -->
+            <div class="alert success"
+                 role="status"
+                 th:if="${success}"
+                 th:text="${success}">
+            </div>
+
+
+            <!-- Error Message -->
+            <div class="alert error"
+                 role="alert"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+
+            <!-- =========================
+                 TRANSACTION SUMMARY
+            ========================== -->
+
+            <section class="tx-stats">
+
+                <!-- Total Paid -->
+                <article class="tx-stat-card">
+
+                    <div class="tx-stat-icon green">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+                    <p>Total Paid</p>
+
+                    <h3 id="totalPaid">—</h3>
+
+                    <small>Completed payments</small>
+
+                </article>
+
+
+                <!-- Pending Amount -->
+                <article class="tx-stat-card">
+
+                    <div class="tx-stat-icon yellow">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <p>Pending Amount</p>
+
+                    <h3 id="pendingAmount">—</h3>
+
+                    <small>Awaiting payment completion</small>
+
+                </article>
+
+
+                <!-- Total Transactions -->
+                <article class="tx-stat-card">
+
+                    <div class="tx-stat-icon blue">
+
+                        <i class="fa-solid fa-receipt"></i>
+
+                    </div>
+
+                    <p>Total Transactions</p>
+
+                    <h3 th:text="${#lists.size(payments)}">
+                        0
+                    </h3>
+
+                    <small>All payment records</small>
+
+                </article>
+
+
+                <!-- Successful Payments -->
+                <article class="tx-stat-card">
+
+                    <div class="tx-stat-icon green">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <p>Successful Payments</p>
+
+                    <h3 id="successfulPayments">—</h3>
+
+                    <small>Verified or confirmed payments</small>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================
+                 TRANSACTION HISTORY
+            ========================== -->
+
+            <section class="tx-history">
+
+                <div class="tx-heading">
+
+                    <h2>Payment History</h2>
+
+                    <p>
+                        View and manage all your transactions.
+                    </p>
+
+                </div>
+
+
+                <!-- Search and Filters -->
+                <div class="tx-filters"
+                     th:unless="${#lists.isEmpty(payments)}">
+
+                    <!-- Search -->
+                    <div class="tx-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="search"
+                               id="transactionSearch"
+                               aria-label="Search transactions"
+                               placeholder="Search transaction or ride ID..."
+                               autocomplete="off">
+
+                    </div>
+
+
+                    <!-- Status Filter -->
+                    <select id="statusFilter"
+                            aria-label="Filter by payment status">
+
+                        <option value="ALL">
+                            All Statuses
+                        </option>
+
+                        <option value="PAID">
+                            Paid
+                        </option>
+
+                        <option value="PENDING">
+                            Pending
+                        </option>
+
+                        <option value="FAILED">
+                            Failed
+                        </option>
+
+                        <option value="REFUNDED">
+                            Refunded
+                        </option>
+
+                    </select>
+
+
+                    <!-- Method Filter -->
+                    <select id="methodFilter"
+                            aria-label="Filter by payment method">
+
+                        <option value="ALL">
+                            All Methods
+                        </option>
+
+                        <option value="ONLINE">
+                            Online
+                        </option>
+
+                        <option value="CASH">
+                            Cash
+                        </option>
+
+                    </select>
+
+
+                    <!-- Reset Filters -->
+                    <button type="button"
+                            id="resetFilters">
+
+                        <i class="fa-solid fa-rotate-right"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+
+                <!-- Transaction Count -->
+                <div class="tx-result-count"
+                     aria-live="polite"
+                     th:unless="${#lists.isEmpty(payments)}">
+
+                    Showing
+
+                    <strong id="transactionCount"
+                            th:text="${#lists.size(payments)}">
+                        0
+                    </strong>
+
+                    transactions
+
+                </div>
+
+
+                <!-- =========================
+                     EMPTY STATE
+                ========================== -->
+
+                <div class="tx-empty"
+                     th:if="${#lists.isEmpty(payments)}">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h3>No Transactions Yet</h3>
+
+                    <p>
+                        Your payment history will appear here
+                        after you make a ride payment request.
+                    </p>
+
+                    <a th:href="@{/customer/my-rides}"
+                       class="tx-primary-btn">
+
+                        <i class="fa-solid fa-car"></i>
+
+                        View My Rides
+
+                    </a>
+
+                </div>
+
+
+                <!-- =========================
+                     TRANSACTION CARDS
+                ========================== -->
+
+                <div class="tx-list">
+
+                    <article class="tx-card"
+                             th:each="payment : ${payments}"
+                             th:attr="data-status=${payment.status.name()},
+                                      data-method=${payment.paymentMethod.name()},
+                                      data-amount=${payment.amount}">
+
+
+                        <!-- Card Header -->
+                        <div class="tx-card-header">
+
+                            <!-- Payment Icon -->
+                            <div class="tx-payment-icon">
+
+                                <i th:class="${payment.paymentMethod.name() == 'ONLINE'
+                                    ? 'fa-solid fa-credit-card'
+                                    : 'fa-solid fa-money-bill-wave'}">
+                                </i>
+
+                            </div>
+
+
+                            <!-- Transaction Identity -->
+                            <div class="tx-identity">
+
+                                <h3 th:text="|#TXN${payment.id}|">
+                                    #TXN101
+                                </h3>
+
+                                <p th:text="|Ride #RX${payment.booking.id}|">
+                                    Ride #RX101
+                                </p>
+
+                            </div>
+
+
+                            <!-- Amount and Status -->
+                            <div class="tx-amount">
+
+                                <strong th:text="|₹${#numbers.formatDecimal(payment.amount, 1, 2)}|">
+                                    ₹0.00
+                                </strong>
+
+                                <span class="tx-status"
+                                      th:classappend="${payment.status.name()}"
+                                      th:text="${payment.status.name()}">
+
+                                    PAID
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Card Details -->
+                        <div class="tx-card-details">
+
+                            <!-- Payment Method -->
+                            <div>
+
+                                <small>Payment Method</small>
+
+                                <strong th:text="${payment.paymentMethod.name() == 'ONLINE'
+                                    ? 'Online Payment'
+                                    : 'Cash Payment'}">
+
+                                    Online Payment
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Transaction Date -->
+                            <div>
+
+                                <small>Created Date</small>
+
+                                <strong th:text="${#temporals.format(
+                                    payment.createdAt,
+                                    'dd MMM yyyy, hh:mm a')}">
+
+                                    Transaction Date
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Payment Completion Date -->
+                            <div th:if="${payment.paidAt != null}">
+
+                                <small>Paid On</small>
+
+                                <strong th:text="${#temporals.format(
+                                    payment.paidAt,
+                                    'dd MMM yyyy, hh:mm a')}">
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Razorpay Payment ID -->
+                            <div th:if="${payment.razorpayPaymentId != null}">
+
+                                <small>Gateway Payment ID</small>
+
+                                <strong th:text="${payment.razorpayPaymentId}">
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             TRANSACTION ACTIONS
+                        ========================== -->
+
+                        <div class="tx-card-footer">
+
+                            <!-- View Receipt -->
+                            <a th:if="${payment.status.name() == 'PAID'}"
+                               th:href="@{/customer/payment/success/{id}(id=${payment.id})}"
+                               class="tx-outline-btn">
+
+                                <i class="fa-solid fa-receipt"></i>
+
+                                View Receipt
+
+                            </a>
+
+
+                            <!-- Download Invoice -->
+                            <a th:if="${payment.status.name() == 'PAID'}"
+                               th:href="@{/customer/invoice/download/{id}(id=${payment.id})}"
+                               class="tx-primary-btn">
+
+                                <i class="fa-solid fa-download"></i>
+
+                                Download Invoice
+
+                            </a>
+
+
+                            <!-- Pending Online Payment -->
+                            <a th:if="${payment.status.name() == 'PENDING'
+                                and payment.paymentMethod.name() == 'ONLINE'}"
+                               th:href="@{/customer/payment/{id}(id=${payment.booking.id})}"
+                               class="tx-primary-btn">
+
+                                <i class="fa-solid fa-credit-card"></i>
+
+                                Payment Details
+
+                            </a>
+
+
+                            <!-- Pending Cash Payment -->
+                            <span th:if="${payment.status.name() == 'PENDING'
+                                  and payment.paymentMethod.name() == 'CASH'}"
+                                  class="tx-info pending">
+
+                                <i class="fa-solid fa-clock"></i>
+
+                                Awaiting Driver Confirmation
+
+                            </span>
+
+
+                            <!-- Failed Payment -->
+                            <span th:if="${payment.status.name() == 'FAILED'}"
+                                  class="tx-info failed">
+
+                                <i class="fa-solid fa-circle-xmark"></i>
+
+                                Payment Failed
+
+                            </span>
+
+
+                            <!-- Refunded Payment -->
+                            <span th:if="${payment.status.name() == 'REFUNDED'}"
+                                  class="tx-info refunded">
+
+                                <i class="fa-solid fa-rotate-left"></i>
+
+                                Amount Refunded
+
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- No Matching Transactions -->
+                <div id="noMatchingTransactions"
+                     class="tx-empty"
+                     hidden>
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>No Matching Transactions</h3>
+
+                    <p>
+                        Try a different search or change
+                        your payment filters.
+                    </p>
+
+                    <button type="button"
+                            id="clearTransactionFilters"
+                            class="tx-primary-btn">
+
+                        Clear Filters
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     MOBILE SIDEBAR
+========================== -->
+
+<dialog id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Customer navigation">
+
+    <button type="button"
+            id="closeMenu"
+            class="menu-close"
+            aria-label="Close navigation menu">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/customer-sidebar :: sidebar('transactions')}">
+    </aside>
+
+</dialog>
+
+
+<!-- Dashboard JavaScript -->
+<script th:src="@{/js/customer-dashboard.js}"
+        defer>
+</script>
+
+<!-- Transactions JavaScript -->
+<script th:src="@{/js/transactions.js}"
+        defer>
+</script>
+
+</body>
+</html>

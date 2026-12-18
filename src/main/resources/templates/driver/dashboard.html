@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Dashboard | RideX</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/driver-dashboard.css}">
+</head>
+
+<body class="driver-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- Desktop Sidebar -->
+
+    <div class="desktop-sidebar">
+        <aside th:replace="~{fragments/driver-sidebar :: sidebar('dashboard')}">
+        </aside>
+    </div>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="page-heading">
+                    <h2>Driver Dashboard</h2>
+                    <p>Manage your rides and earnings</p>
+                </div>
+
+            </div>
+
+            <a th:href="@{/driver/profile}"
+               class="driver-account">
+
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="account-info">
+                    <strong th:text="${driverName}">
+                        Driver
+                    </strong>
+                    <small>Driver Partner</small>
+                </div>
+
+            </a>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Messages -->
+
+            <div class="alert success"
+                 role="status"
+                 th:if="${success}"
+                 th:text="${success}">
+            </div>
+
+            <div class="alert error"
+                 role="alert"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
+
+            <!-- Welcome Banner -->
+
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span class="eyebrow">
+                        RIDEX DRIVER PARTNER
+                    </span>
+
+                    <h1>
+                        Welcome,
+                        <span th:text="${driverName}"></span>!
+                    </h1>
+
+                    <p>
+                        Manage your journeys, accept new rides
+                        and track your earnings in one place.
+                    </p>
+
+                    <a th:if="${profile != null and profile.available and activeRides == 0}"
+                       th:href="@{/driver/available-rides}"
+                       class="primary-btn">
+
+                        Find Rides
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                    <a th:if="${profile == null}"
+                       th:href="@{/driver/profile}"
+                       class="primary-btn">
+
+                        Complete Profile
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                    <a th:if="${activeRides > 0}"
+                       th:href="@{/driver/my-rides}"
+                       class="primary-btn">
+
+                        Manage Active Ride
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                    <a th:if="${profile != null and !profile.available and activeRides == 0}"
+                       href="#availability"
+                       class="primary-btn">
+
+                        Go Online
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <img th:src="@{/images/taxi.png}"
+                     alt="RideX Taxi"
+                     class="welcome-image">
+
+            </section>
+
+            <!-- Driver Availability -->
+
+            <section class="availability-card"
+                     id="availability">
+
+                <!-- Profile Incomplete -->
+
+                <div class="availability-box"
+                     th:if="${profile == null}">
+
+                    <div class="availability-info">
+
+                        <div class="availability-icon warning">
+                            <i class="fa-solid fa-user-pen"></i>
+                        </div>
+
+                        <div>
+                            <h3>Complete your profile</h3>
+
+                            <p>
+                                Add your vehicle and licence details
+                                before accepting rides.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <a th:href="@{/driver/profile}"
+                       class="dark-btn">
+                        Complete Profile
+                    </a>
+
+                </div>
+
+                <!-- Profile Available -->
+
+                <div class="availability-box"
+                     th:if="${profile != null}">
+
+                    <div class="availability-info">
+
+                        <div class="availability-icon"
+                             th:classappend="${activeRides > 0 ? 'busy' : (profile.available ? 'online' : 'offline')}">
+
+                            <i class="fa-solid fa-power-off"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Driver Availability</h3>
+
+                            <p th:if="${activeRides > 0}"
+                               class="busy-text">
+
+                                Currently on a ride
+
+                            </p>
+
+                            <p th:if="${activeRides == 0}"
+                               th:classappend="${profile.available ? 'online-text' : 'offline-text'}"
+                               th:text="${profile.available ? 'You are online and ready for rides' : 'You are currently offline'}">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Online / Offline Form -->
+
+                    <form th:if="${activeRides == 0}"
+                          th:action="@{/driver/availability}"
+                          method="post"
+                          data-submit-once>
+
+                        <input type="hidden"
+                               name="available"
+                               th:value="${!profile.available}">
+
+                        <button type="submit"
+                                class="availability-btn"
+                                th:classappend="${profile.available ? 'go-offline' : 'go-online'}">
+
+                            <i class="fa-solid fa-power-off"></i>
+
+                            <span th:text="${profile.available ? 'Go Offline' : 'Go Online'}">
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                    <a th:if="${activeRides > 0}"
+                       th:href="@{/driver/my-rides}"
+                       class="dark-btn">
+
+                        View Active Ride
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Statistics -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+
+                    <div>
+                        <p>Available Rides</p>
+                        <h2 th:text="${availableRides}">0</h2>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon yellow">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+
+                    <div>
+                        <p>Active Rides</p>
+                        <h2 th:text="${activeRides}">0</h2>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed Rides</p>
+                        <h2 th:text="${completedRides}">0</h2>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div>
+                        <p>Paid Ride Fares</p>
+
+                        <h2>
+                            ₹<span th:text="${#numbers.formatDecimal(totalEarnings, 1, 2)}">
+                                0.00
+                            </span>
+                        </h2>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Quick Actions -->
+
+            <section class="quick-section">
+
+                <h2 class="section-title">Quick Actions</h2>
+
+                <div class="quick-grid">
+
+                    <a th:href="@{/driver/available-rides}"
+                       class="quick-card">
+
+                        <div class="quick-icon">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+
+                        <div>
+                            <h3>Find Rides</h3>
+                            <p>Explore available bookings</p>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right quick-arrow"></i>
+
+                    </a>
+
+                    <a th:href="@{/driver/my-rides}"
+                       class="quick-card">
+
+                        <div class="quick-icon">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+
+                        <div>
+                            <h3>My Rides</h3>
+                            <p>Manage your journeys</p>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right quick-arrow"></i>
+
+                    </a>
+
+                    <a th:href="@{/driver/reviews}"
+                       class="quick-card">
+
+                        <div class="quick-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <div>
+                            <h3>My Reviews</h3>
+                            <p>View customer feedback</p>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right quick-arrow"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Rides -->
+
+            <section class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h2>Recent Rides</h2>
+                        <p>Your latest ride activity</p>
+                    </div>
+
+                    <a th:href="@{/driver/my-rides}"
+                       class="view-all">
+
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- Empty State -->
+
+                <div class="empty-state"
+                     th:if="${#lists.isEmpty(bookings)}">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+
+                    <h3>No rides yet</h3>
+
+                    <p>
+                        Complete your profile and go online
+                        to accept your first ride.
+                    </p>
+
+                    <a th:href="@{/driver/available-rides}"
+                       class="dark-btn">
+
+                        Explore Rides
+
+                    </a>
+
+                </div>
+
+                <!-- Ride List -->
+
+                <div class="recent-rides"
+                     th:unless="${#lists.isEmpty(bookings)}">
+
+                    <article class="recent-ride"
+                             th:each="ride : ${bookings}">
+
+                        <div class="ride-identity">
+
+                            <div class="ride-icon">
+                                <i class="fa-solid fa-car-side"></i>
+                            </div>
+
+                            <div>
+
+                                <h3 th:text="|#RX-${ride.id}|">
+                                    #RX-101
+                                </h3>
+
+                                <small th:text="${#temporals.format(ride.bookingTime, 'dd MMM yyyy, hh:mm a')}">
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Locations -->
+
+                        <div class="ride-route">
+
+                            <div class="route-location">
+
+                                <i class="fa-solid fa-circle-dot pickup-icon"></i>
+
+                                <div>
+                                    <small>Pickup</small>
+
+                                    <p th:text="${ride.pickupLocation}">
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="route-location">
+
+                                <i class="fa-solid fa-location-dot drop-icon"></i>
+
+                                <div>
+                                    <small>Destination</small>
+
+                                    <p th:text="${ride.dropLocation}">
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Fare -->
+
+                        <div class="ride-price">
+
+                            <small>Ride Fare</small>
+
+                            <strong>
+                                ₹<span th:text="${#numbers.formatDecimal(ride.fare, 1, 2)}">
+                                </span>
+                            </strong>
+
+                        </div>
+
+                        <!-- Status -->
+
+                        <div class="ride-status-box">
+
+                            <span class="ride-status"
+                                  th:classappend="${ride.status.name()}">
+
+                                <span class="status-dot"></span>
+
+                                <span th:text="${#strings.replace(ride.status.name(), '_', ' ')}">
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Driver Profile Summary -->
+
+            <section class="content-card"
+                     th:if="${profile != null}">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h2>Vehicle Information</h2>
+                        <p>Your registered vehicle details</p>
+                    </div>
+
+                    <a th:href="@{/driver/profile}"
+                       class="view-all">
+
+                        Edit Profile
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="vehicle-summary">
+
+                    <div class="vehicle-image">
+
+                        <img th:src="@{/images/{file}(file=${#strings.toLowerCase(profile.vehicleType.name()) + '.png'})}"
+                             alt="Registered vehicle">
+
+                    </div>
+
+                    <div class="vehicle-info">
+
+                        <div>
+                            <small>Vehicle Model</small>
+                            <strong th:text="${profile.vehicleModel}">
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Vehicle Number</small>
+                            <strong th:text="${profile.vehicleNumber}">
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Vehicle Type</small>
+                            <strong th:text="${profile.vehicleType}">
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Driving Licence</small>
+                            <strong th:text="${profile.licenseNumber}">
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                RideX Driver Partner &copy; RideX
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Mobile Sidebar -->
+
+<dialog class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Driver navigation">
+
+    <button type="button"
+            class="menu-close"
+            id="closeMenu"
+            aria-label="Close navigation">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/driver-sidebar :: sidebar('dashboard')}">
+    </aside>
+
+</dialog>
+
+<script th:src="@{/js/driver-dashboard.js}" defer></script>
+
+</body>
+</html>

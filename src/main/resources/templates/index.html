@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RideX | Your Ride, Your Way</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+</head>
+
+<body class="home-page">
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="header">
+
+    <nav class="navbar container">
+
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-car-side"></i>
+            </span>
+            Ride<span>X.</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a th:href="@{/}" class="active">Home</a>
+            </li>
+
+            <li><a href="#services">Services</a></li>
+
+            <li><a href="#about">About Us</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+        <!-- Before Login -->
+
+        <div class="nav-buttons"
+             sec:authorize="isAnonymous()">
+
+            <a th:href="@{/login}" class="login-btn">
+                Login
+            </a>
+
+            <a th:href="@{/register}" class="signup-btn">
+                Get Started
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- After Login -->
+
+        <div class="nav-buttons"
+             sec:authorize="isAuthenticated()">
+
+            <a th:href="@{/dashboard}" class="signup-btn">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+
+            <details class="profile-dropdown">
+
+                <summary class="profile-btn"
+                         aria-label="Account menu">
+
+                    <i class="fa-regular fa-user"></i>
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </summary>
+
+                <div class="profile-menu">
+
+                    <div class="profile-info">
+
+                        <strong>My Account</strong>
+
+                        <small sec:authentication="name">
+                            User
+                        </small>
+
+                    </div>
+
+                    <a th:href="@{/dashboard}">
+                        <i class="fa-solid fa-table-columns"></i>
+                        Dashboard
+                    </a>
+
+                    <form th:action="@{/logout}" method="post">
+
+                        <button type="submit" class="logout-btn">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </details>
+
+        </div>
+
+        <!-- Tablet and Mobile Menu Button -->
+
+        <button class="menu-btn"
+                id="menuBtn"
+                type="button"
+                aria-label="Open navigation"
+                aria-controls="mobileMenu"
+                aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= MOBILE MENU ================= -->
+
+<dialog class="mobile-menu" id="mobileMenu"
+        aria-labelledby="menuTitle">
+
+    <div class="mobile-menu-header">
+
+        <a th:href="@{/}" class="logo" id="menuTitle">
+            Ride<span>X.</span>
+        </a>
+
+        <button class="close-btn"
+                id="closeMenu"
+                type="button"
+                aria-label="Close navigation">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="mobile-profile"
+         sec:authorize="isAuthenticated()">
+
+        <div class="avatar">
+            <i class="fa-regular fa-user"></i>
+        </div>
+
+        <div>
+            <h3>Welcome back!</h3>
+
+            <p sec:authentication="name">
+                User
+            </p>
+        </div>
+
+    </div>
+
+    <nav class="mobile-links">
+
+        <a th:href="@{/}" class="active">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="#services">
+            <i class="fa-solid fa-car"></i>
+            Our Services
+        </a>
+
+        <a href="#about">
+            <i class="fa-solid fa-circle-info"></i>
+            About Us
+        </a>
+
+        <a href="#contact">
+            <i class="fa-solid fa-headset"></i>
+            Contact
+        </a>
+
+        <a th:href="@{/dashboard}"
+           class="mobile-dashboard"
+           sec:authorize="isAuthenticated()">
+
+            <i class="fa-solid fa-table-columns"></i>
+            My Dashboard
+
+        </a>
+
+    </nav>
+
+    <div class="mobile-auth"
+         sec:authorize="isAnonymous()">
+
+        <a th:href="@{/login}" class="login-btn">
+            Login
+        </a>
+
+        <a th:href="@{/register}" class="signup-btn">
+            Create Account
+        </a>
+
+    </div>
+
+    <div class="mobile-auth"
+         sec:authorize="isAuthenticated()">
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="mobile-menu-footer">
+        RideX &copy; 2026
+    </div>
+
+</dialog>
+
+
+<main>
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero container">
+
+        <div class="hero-content">
+
+            <span class="tagline">
+                <i class="fa-solid fa-bolt"></i>
+                SMARTER RIDES. BETTER JOURNEYS.
+            </span>
+
+            <h1>
+                Your Ride.<br>
+                <span>Your Way.</span>
+            </h1>
+
+            <p class="hero-description">
+                Experience a smarter way to travel.
+                Safe, comfortable and affordable rides,
+                wherever life takes you.
+            </p>
+
+            <div class="booking-box">
+
+                <div class="booking-heading">
+
+                    <div>
+                        <h2>Where to today?</h2>
+                        <p>Your next journey starts here.</p>
+                    </div>
+
+                    <div class="booking-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+
+                </div>
+
+                <div sec:authorize="isAnonymous()">
+
+                    <p class="booking-description">
+                        Sign in to select your pickup and
+                        destination, compare vehicles and
+                        book your next ride.
+                    </p>
+
+                    <a th:href="@{/login}" class="book-btn">
+                        Find a Ride
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div sec:authorize="hasRole('CUSTOMER')">
+
+                    <p class="booking-description">
+                        Ready for your next journey?
+                        Open your dashboard to book a ride.
+                    </p>
+
+                    <a th:href="@{/dashboard}" class="book-btn">
+                        Book a Ride
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div sec:authorize="hasAnyRole('DRIVER','ADMIN')">
+
+                    <p class="booking-description">
+                        Welcome back! Manage your RideX
+                        account from your dashboard.
+                    </p>
+
+                    <a th:href="@{/dashboard}" class="book-btn">
+                        Open Dashboard
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-benefits">
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Easy Booking
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Transparent Pricing
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Secure Payments
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="hero-image-bg"></div>
+
+            <img th:src="@{/images/taxi.png}"
+                 alt="RideX taxi">
+
+            <div class="floating-card floating-top">
+
+                <div class="floating-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <strong>Ride with confidence</strong>
+                    <small>Secure booking experience</small>
+                </div>
+
+            </div>
+
+            <div class="floating-card floating-bottom">
+
+                <div class="floating-icon">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+
+                <div>
+                    <strong>Choose your ride</strong>
+                    <small>Mini, Sedan &amp; SUV</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section class="services section-padding" id="services">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span>OUR SERVICES</span>
+
+                <h2>A ride for every journey.</h2>
+
+                <p>
+                    Choose the perfect vehicle for your
+                    comfort, budget and travel needs.
+                </p>
+
+            </div>
+
+            <div class="service-container">
+
+                <!-- MINI -->
+
+                <article class="service-card">
+
+                    <div class="vehicle-image">
+
+                        <span class="vehicle-tag">Economy</span>
+
+                        <img th:src="@{/images/mini.png}"
+                             alt="RideX Mini"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="service-content">
+
+                        <h3>RideX Mini</h3>
+
+                        <p>
+                            Affordable and convenient rides
+                            for everyday travel.
+                        </p>
+
+                        <div class="car-info">
+
+                            <span>
+                                <i class="fa-solid fa-user"></i>
+                                4 Seats
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-snowflake"></i>
+                                AC
+                            </span>
+
+                        </div>
+
+                        <a th:href="@{/login}"
+                           class="service-btn"
+                           sec:authorize="isAnonymous()">
+                            Book Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a th:href="@{/dashboard}"
+                           class="service-btn"
+                           sec:authorize="hasRole('CUSTOMER')">
+                            Book Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SEDAN -->
+
+                <article class="service-card">
+
+                    <div class="vehicle-image">
+
+                        <span class="vehicle-tag">Premium</span>
+
+                        <img th:src="@{/images/sedan.png}"
+                             alt="RideX Sedan"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="service-content">
+
+                        <h3>RideX Sedan</h3>
+
+                        <p>
+                            Enjoy extra comfort and style
+                            on every journey.
+                        </p>
+
+                        <div class="car-info">
+
+                            <span>
+                                <i class="fa-solid fa-user"></i>
+                                4 Seats
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-snowflake"></i>
+                                AC
+                            </span>
+
+                        </div>
+
+                        <a th:href="@{/login}"
+                           class="service-btn"
+                           sec:authorize="isAnonymous()">
+                            Book Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a th:href="@{/dashboard}"
+                           class="service-btn"
+                           sec:authorize="hasRole('CUSTOMER')">
+                            Book Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SUV -->
+
+                <article class="service-card">
+
+                    <div class="vehicle-image">
+
+                        <span class="vehicle-tag">Spacious</span>
+
+                        <img th:src="@{/images/suv.png}"
+                             alt="RideX SUV"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="service-content">
+
+                        <h3>RideX SUV</h3>
+
+                        <p>
+                            More space for family, friends
+                            and longer journeys.
+                        </p>
+
+                        <div class="car-info">
+
+                            <span>
+                                <i class="fa-solid fa-user"></i>
+                                6 Seats
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-snowflake"></i>
+                                AC
+                            </span>
+
+                        </div>
+
+                        <a th:href="@{/login}"
+                           class="service-btn"
+                           sec:authorize="isAnonymous()">
+                            Book Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a th:href="@{/dashboard}"
+                           class="service-btn"
+                           sec:authorize="hasRole('CUSTOMER')">
+                            Book Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features section-padding" id="about">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span>THE RIDEX EXPERIENCE</span>
+
+                <h2>More than just a ride.</h2>
+
+                <p>
+                    Designed to make your everyday
+                    journeys simpler.
+                </p>
+
+            </div>
+
+            <div class="feature-container">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h3>Safe &amp; Secure</h3>
+
+                    <p>
+                        Secure accounts and protected
+                        booking transactions.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <h3>Affordable Rides</h3>
+
+                    <p>
+                        Transparent fare calculation
+                        before booking your ride.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+
+                    <h3>Smart Navigation</h3>
+
+                    <p>
+                        View routes, estimated distances
+                        and travel duration.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+
+                    <h3>Easy Payments</h3>
+
+                    <p>
+                        Convenient cash and online
+                        payment options.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DRIVER SECTION ================= -->
+
+    <section class="driver-wrapper container">
+
+        <div class="driver-section">
+
+            <div>
+
+                <span class="driver-tag">
+                    DRIVE WITH RIDEX
+                </span>
+
+                <h2>Your car. Your schedule.</h2>
+
+                <p>
+                    Become a RideX driver and manage
+                    your rides on your own schedule.
+                </p>
+
+            </div>
+
+            <a th:href="@{/register}"
+               class="signup-btn"
+               sec:authorize="isAnonymous()">
+
+                Join as Driver
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            <a th:href="@{/dashboard}"
+               class="signup-btn"
+               sec:authorize="hasRole('DRIVER')">
+
+                Driver Dashboard
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="contact" class="footer">
+
+    <div class="footer-container container">
+
+        <div class="footer-brand">
+
+            <a th:href="@{/}" class="logo">
+                Ride<span>X.</span>
+            </a>
+
+            <p>
+                Your Ride, Your Way.<br>
+                Making everyday journeys simpler.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Company</h3>
+
+            <a th:href="@{/}">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Our Rides</h3>
+
+            <a href="#services">RideX Mini</a>
+            <a href="#services">RideX Sedan</a>
+            <a href="#services">RideX SUV</a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>My Account</h3>
+
+            <div sec:authorize="isAnonymous()">
+
+                <a th:href="@{/login}">Login</a>
+
+                <a th:href="@{/register}">Register</a>
+
+            </div>
+
+            <div sec:authorize="isAuthenticated()">
+
+                <a th:href="@{/dashboard}">Dashboard</a>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button class="footer-logout" type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright container">
+
+        <p>&copy; 2026 RideX. All rights reserved.</p>
+
+        <span>Designed for smarter journeys.</span>
+
+    </div>
+
+</footer>
+
+<script th:src="@{/js/script.js}" defer></script>
+
+</body>
+</html>

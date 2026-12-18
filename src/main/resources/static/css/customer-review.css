@@ -1,0 +1,451 @@
+/* =====================================
+   CUSTOMER REVIEW CONTAINER
+===================================== */
+
+.customer-review-page .review-container {
+    display: flex;
+    justify-content: center;
+    padding: 15px 0 40px;
+}
+
+.customer-review-page .review-card {
+    width: 100%;
+    max-width: 680px;
+    min-width: 0;
+    padding: 36px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px rgba(17, 24, 39, 0.04);
+}
+
+/* =====================================
+   REVIEW HEADING
+===================================== */
+
+.review-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.review-heading-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    background: #fef3c7;
+    color: #ca8a04;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.review-heading h2 {
+    color: #111827;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.review-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =====================================
+   DRIVER INFORMATION
+===================================== */
+
+.review-driver {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.driver-avatar {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #111827;
+    color: #ffd43b;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.driver-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.driver-info h3 {
+    font-size: 16px;
+    color: #111827;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.driver-info p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.review-completed {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+/* =====================================
+   RIDE DETAILS
+===================================== */
+
+.review-ride-details {
+    padding: 24px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.review-location {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.review-location > i {
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.review-location > div {
+    min-width: 0;
+}
+
+.pickup-icon {
+    color: #15803d;
+}
+
+.drop-icon {
+    color: #dc2626;
+}
+
+.review-location small,
+.review-trip-summary small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.review-location p {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.6;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.review-trip-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.review-trip-summary strong {
+    display: block;
+    color: #111827;
+    font-size: 18px;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   STAR RATING
+===================================== */
+
+.rating-section {
+    padding: 30px 0;
+    border: none;
+    text-align: center;
+    min-width: 0;
+}
+
+.rating-section legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 20px;
+    color: #111827;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    clear: both;
+}
+
+.star-rating input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.star-rating label {
+    color: #d1d5db;
+    font-size: 39px;
+    cursor: pointer;
+    transition: color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.star-rating label.selected,
+.star-rating input:checked + label {
+    color: #eab308;
+}
+
+.star-rating label:hover {
+    transform: scale(1.12);
+}
+
+.star-rating input:focus-visible + label {
+    outline: 2px solid #111827;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+#ratingText {
+    color: #a16207;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+/* =====================================
+   FEEDBACK FORM
+===================================== */
+
+.feedback-section label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.feedback-section label span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.feedback-section textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.feedback-section textarea:focus {
+    background: #ffffff;
+    border-color: #ca8a04;
+    box-shadow: 0 0 0 3px #fef3c7;
+}
+
+.character-count {
+    text-align: right;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+.submit-review-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #111827;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.submit-review-btn:hover:not(:disabled) {
+    background: #374151;
+}
+
+.submit-review-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.skip-review {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.skip-review:hover {
+    color: #111827;
+    text-decoration: underline;
+}
+
+/* =====================================
+   VALIDATION ERRORS
+===================================== */
+
+.review-card .field-error {
+    font-size: 12px;
+    color: #b91c1c;
+    margin-top: 10px;
+}
+
+.review-errors {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 767px) {
+
+    .customer-review-page .review-container {
+        padding: 5px 0 25px;
+    }
+
+    .customer-review-page .review-card {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .review-heading h2 {
+        font-size: 24px;
+    }
+
+    .star-rating {
+        gap: 12px;
+    }
+
+    .star-rating label {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .customer-review-page .review-card {
+        padding: 18px;
+    }
+
+    .review-heading-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .review-heading h2 {
+        font-size: 22px;
+    }
+
+    .review-driver {
+        flex-wrap: wrap;
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .driver-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .review-completed {
+        margin-left: auto;
+    }
+
+    .star-rating {
+        gap: 10px;
+    }
+
+    .star-rating label {
+        font-size: 30px;
+    }
+
+    .review-trip-summary {
+        padding: 14px;
+    }
+
+    .review-trip-summary strong {
+        font-size: 16px;
+    }
+
+    .feedback-section textarea {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .star-rating {
+        gap: 7px;
+    }
+
+    .star-rating label {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .customer-review-page * {
+        transition: none !important;
+    }
+}

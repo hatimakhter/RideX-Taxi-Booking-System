@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Ride | RideX</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/customer-dashboard.css}">
+
+    <!-- Booking CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/book-ride.css}">
+
+</head>
+
+<body class="customer-dashboard booking-page">
+
+<div class="dashboard-layout">
+
+    <!-- Desktop Sidebar -->
+    <div class="desktop-sidebar">
+
+        <aside th:replace="~{fragments/customer-sidebar :: sidebar('booking')}">
+        </aside>
+
+    </div>
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <a th:href="@{/}" class="mobile-logo">
+                    Ride<span>X.</span>
+                </a>
+
+                <div class="page-heading">
+
+                    <h1>Book a ride</h1>
+
+                    <p>Plan your next journey</p>
+
+                </div>
+
+            </div>
+
+            <a th:href="@{/customer/dashboard}"
+               class="booking-back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Page Heading -->
+            <section class="booking-heading">
+
+                <span class="booking-eyebrow">
+                    YOUR NEXT JOURNEY
+                </span>
+
+                <h2>Where would you like to go?</h2>
+
+                <p>
+                    Set your destination, choose your vehicle
+                    and book your ride.
+                </p>
+
+            </section>
+
+            <!-- Backend Error -->
+            <div class="alert error"
+                 th:if="${error}"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span th:text="${error}"></span>
+
+            </div>
+
+            <!-- Booking Form -->
+            <form th:action="@{/customer/book-ride}"
+                  th:object="${booking}"
+                  method="post"
+                  id="bookingForm">
+
+                <!-- Validation Errors -->
+                <div class="alert error booking-errors"
+                     th:if="${#fields.hasAnyErrors()}"
+                     role="alert">
+
+                    <p th:each="err : ${#fields.allErrors()}"
+                       th:text="${err}">
+                    </p>
+
+                </div>
+
+                <!-- Hidden Fields -->
+                <input type="hidden" th:field="*{pickupLat}">
+                <input type="hidden" th:field="*{pickupLng}">
+                <input type="hidden" th:field="*{dropLat}">
+                <input type="hidden" th:field="*{dropLng}">
+                <input type="hidden" th:field="*{distance}">
+
+                <div class="map-booking-layout">
+
+                    <!-- Left Booking Panel -->
+                    <section class="content-card booking-panel">
+
+                        <!-- Step 1 -->
+                        <div class="booking-section-heading">
+
+                            <span class="step-number">01</span>
+
+                            <div>
+
+                                <h2>Your journey</h2>
+
+                                <p>Choose pickup and destination</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="journey-fields">
+
+                            <!-- Pickup Location -->
+                            <div class="booking-input-group">
+
+                                <label for="pickupLocation">
+                                    Pickup location
+                                </label>
+
+                                <div class="location-input">
+
+                                    <i class="fa-solid fa-circle-dot pickup-icon"></i>
+
+                                    <input type="text"
+                                           th:field="*{pickupLocation}"
+                                           placeholder="Enter pickup location"
+                                           autocomplete="off"
+                                           maxlength="255"
+                                           required>
+
+                                    <button type="button"
+                                            id="pickupSearch"
+                                            class="search-btn"
+                                            aria-label="Search pickup location">
+
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <div id="pickupResults"
+                                     class="location-results"
+                                     aria-label="Pickup search results">
+                                </div>
+
+                                <button type="button"
+                                        id="currentLocation"
+                                        class="gps-btn">
+
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+
+                                    Use current location
+
+                                </button>
+
+                            </div>
+
+                            <!-- Destination -->
+                            <div class="booking-input-group">
+
+                                <label for="dropLocation">
+                                    Destination
+                                </label>
+
+                                <div class="location-input">
+
+                                    <i class="fa-solid fa-location-dot destination-icon"></i>
+
+                                    <input type="text"
+                                           th:field="*{dropLocation}"
+                                           placeholder="Where to?"
+                                           autocomplete="off"
+                                           maxlength="255"
+                                           required>
+
+                                    <button type="button"
+                                            id="dropSearch"
+                                            class="search-btn"
+                                            aria-label="Search destination">
+
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <div id="dropResults"
+                                     class="location-results"
+                                     aria-label="Destination search results">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Calculate Route -->
+                        <button type="button"
+                                id="calculateRoute"
+                                class="route-btn">
+
+                            <i class="fa-solid fa-route"></i>
+
+                            Calculate route
+
+                        </button>
+
+                        <div class="booking-divider"></div>
+
+                        <!-- Step 2 -->
+                        <fieldset class="vehicle-fieldset">
+
+                            <legend class="booking-section-heading">
+
+                                <span class="step-number">02</span>
+
+                                <span class="section-heading-text">
+
+                                    <strong>Choose your ride</strong>
+
+                                    <small>Select your preferred vehicle</small>
+
+                                </span>
+
+                            </legend>
+
+                            <div class="map-vehicles">
+
+                                <!-- MINI -->
+                                <label class="map-vehicle">
+
+                                    <input type="radio"
+                                           th:field="*{vehicleType}"
+                                           value="MINI"
+                                           required>
+
+                                    <span class="vehicle-card">
+
+                                        <img th:src="@{/images/mini.png}"
+                                             alt="Mini car">
+
+                                        <span class="vehicle-info">
+
+                                            <strong>Mini</strong>
+
+                                            <small>Affordable everyday rides</small>
+
+                                        </span>
+
+                                        <strong class="vehicle-fare"
+                                                id="miniFare">
+                                            ₹--
+                                        </strong>
+
+                                        <span class="vehicle-check"></span>
+
+                                    </span>
+
+                                </label>
+
+                                <!-- SEDAN -->
+                                <label class="map-vehicle">
+
+                                    <input type="radio"
+                                           th:field="*{vehicleType}"
+                                           value="SEDAN"
+                                           required>
+
+                                    <span class="vehicle-card">
+
+                                        <img th:src="@{/images/sedan.png}"
+                                             alt="Sedan car">
+
+                                        <span class="vehicle-info">
+
+                                            <strong>Sedan</strong>
+
+                                            <small>Extra comfort for your ride</small>
+
+                                        </span>
+
+                                        <strong class="vehicle-fare"
+                                                id="sedanFare">
+                                            ₹--
+                                        </strong>
+
+                                        <span class="vehicle-check"></span>
+
+                                    </span>
+
+                                </label>
+
+                                <!-- SUV -->
+                                <label class="map-vehicle">
+
+                                    <input type="radio"
+                                           th:field="*{vehicleType}"
+                                           value="SUV"
+                                           required>
+
+                                    <span class="vehicle-card">
+
+                                        <img th:src="@{/images/suv.png}"
+                                             alt="SUV car">
+
+                                        <span class="vehicle-info">
+
+                                            <strong>SUV</strong>
+
+                                            <small>More space for your journey</small>
+
+                                        </span>
+
+                                        <strong class="vehicle-fare"
+                                                id="suvFare">
+                                            ₹--
+                                        </strong>
+
+                                        <span class="vehicle-check"></span>
+
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </fieldset>
+
+                        <div class="booking-tip">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <p>
+                                Calculate your route to view
+                                estimated fares for all vehicles.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Right Map Panel -->
+                    <section class="content-card map-card">
+
+                        <!-- Step 3 -->
+                        <div class="booking-section-heading">
+
+                            <span class="step-number">03</span>
+
+                            <div>
+
+                                <h2>Route overview</h2>
+
+                                <p>Review your journey before booking</p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Leaflet Map -->
+                        <div class="map-container">
+
+                            <div id="map"
+                                 aria-label="Journey route map">
+                            </div>
+
+                        </div>
+
+                        <p class="map-attribution">
+                            Search by OpenStreetMap Nominatim.
+                            Routing by OSRM.
+                        </p>
+
+                        <!-- Map Status -->
+                        <p id="mapMessage"
+                           class="map-message"
+                           role="status"
+                           aria-live="polite">
+
+                            Select your pickup and destination to begin.
+
+                        </p>
+
+                        <!-- Route Summary -->
+                        <div class="route-summary">
+
+                            <div class="route-stat">
+
+                                <span class="route-stat-icon">
+
+                                    <i class="fa-solid fa-road"></i>
+
+                                </span>
+
+                                <div>
+
+                                    <p>Distance</p>
+
+                                    <h3 id="distanceText">-- km</h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="route-stat">
+
+                                <span class="route-stat-icon">
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                </span>
+
+                                <div>
+
+                                    <p>Estimated time</p>
+
+                                    <h3 id="durationText">-- min</h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="booking-divider"></div>
+
+                        <!-- Fare -->
+                        <div class="fare-box">
+
+                            <div>
+
+                                <p>Estimated fare</p>
+
+                                <small>
+                                    Based on route and vehicle
+                                </small>
+
+                            </div>
+
+                            <h2 id="totalFare"
+                                aria-live="polite">
+                                ₹0.00
+                            </h2>
+
+                        </div>
+
+                        <!-- Confirm Booking -->
+                        <button type="submit"
+                                id="confirmBooking"
+                                class="confirm-btn"
+                                disabled>
+
+                            <span>Confirm booking</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                        <div class="booking-security">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Secure ride booking
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </form>
+
+            <footer class="dashboard-footer">
+                &copy; RideX. All rights reserved.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Mobile Sidebar -->
+<dialog id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Navigation menu">
+
+    <button type="button"
+            id="closeMenu"
+            class="menu-close"
+            aria-label="Close navigation">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/customer-sidebar :: sidebar('booking')}">
+    </aside>
+
+</dialog>
+
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Dashboard Navigation -->
+<script th:src="@{/js/customer-dashboard.js}" defer></script>
+
+<!-- Booking Functionality -->
+<script th:src="@{/js/booking.js}" defer></script>
+
+</body>
+</html>

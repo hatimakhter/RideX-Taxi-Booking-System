@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Reviews | RideX Driver</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/driver-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/driver-reviews.css}">
+
+</head>
+
+<body class="driver-dashboard driver-reviews-page">
+
+<div class="dashboard-layout">
+
+    <!-- Desktop Sidebar -->
+
+    <div class="desktop-sidebar">
+
+        <aside th:replace="~{fragments/driver-sidebar :: sidebar('reviews')}">
+        </aside>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="page-heading">
+
+                    <h2>My Reviews</h2>
+
+                    <p>Track your ratings and customer satisfaction</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Driver Account -->
+
+            <a th:href="@{/driver/profile}"
+               class="driver-account"
+               aria-label="Open driver profile">
+
+                <div class="review-driver-avatar"
+                     th:text="${#strings.isEmpty(driverName) ? 'D' : #strings.toUpperCase(#strings.substring(driverName, 0, 1))}">
+
+                    D
+
+                </div>
+
+                <div class="account-info">
+
+                    <strong th:text="${driverName}">
+                        Driver
+                    </strong>
+
+                    <small>RideX Partner</small>
+
+                </div>
+
+            </a>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+            <!-- Welcome Banner -->
+
+            <section class="reviews-banner">
+
+                <div class="reviews-banner-content">
+
+                    <span class="reviews-eyebrow">
+                        DRIVER PERFORMANCE
+                    </span>
+
+                    <h1>Great service. Better journeys.</h1>
+
+                    <p>
+                        Discover what your passengers say about you
+                        and track your service performance.
+                    </p>
+
+                </div>
+
+                <div class="reviews-banner-icon">
+
+                    <i class="fa-solid fa-star"></i>
+
+                </div>
+
+            </section>
+
+
+            <!-- Rating Statistics -->
+
+            <section class="driver-review-stats">
+
+                <!-- Average Rating -->
+
+                <article class="driver-review-stat">
+
+                    <div class="review-stat-icon yellow-icon">
+
+                        <i class="fa-solid fa-star"></i>
+
+                    </div>
+
+                    <div class="review-stat-info">
+
+                        <p>Average Rating</p>
+
+                        <h2 th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">
+                            0.0
+                        </h2>
+
+                        <small>Out of 5.0</small>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Total Reviews -->
+
+                <article class="driver-review-stat">
+
+                    <div class="review-stat-icon blue-icon">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                    </div>
+
+                    <div class="review-stat-info">
+
+                        <p>Total Reviews</p>
+
+                        <h2 th:text="${totalReviews}">
+                            0
+                        </h2>
+
+                        <small>Customer feedback</small>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Positive Reviews -->
+
+                <article class="driver-review-stat">
+
+                    <div class="review-stat-icon green-icon">
+
+                        <i class="fa-solid fa-thumbs-up"></i>
+
+                    </div>
+
+                    <div class="review-stat-info">
+
+                        <p>Positive Reviews</p>
+
+                        <h2 th:text="${star4 + star5}">
+                            0
+                        </h2>
+
+                        <small>4 and 5 star ratings</small>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Needs Improvement -->
+
+                <article class="driver-review-stat">
+
+                    <div class="review-stat-icon red-icon">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+                    <div class="review-stat-info">
+
+                        <p>Needs Improvement</p>
+
+                        <h2 th:text="${star1 + star2}">
+                            0
+                        </h2>
+
+                        <small>1 and 2 star ratings</small>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Rating Distribution -->
+
+            <section class="content-card rating-overview">
+
+                <div class="reviews-section-heading">
+
+                    <div>
+
+                        <h2>Rating Distribution</h2>
+
+                        <p>Breakdown of your customer ratings</p>
+
+                    </div>
+
+                    <div class="section-heading-icon">
+
+                        <i class="fa-solid fa-chart-simple"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rating-overview-layout">
+
+                    <!-- Overall Rating -->
+
+                    <div class="overall-rating">
+
+                        <span class="overall-rating-label">
+                            OVERALL RATING
+                        </span>
+
+                        <div class="overall-rating-value">
+
+                            <strong th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">
+                                0.0
+                            </strong>
+
+                            <span>/ 5</span>
+
+                        </div>
+
+
+                        <!-- Dynamic Stars -->
+
+                        <div class="overall-stars"
+                             th:attr="aria-label=|${averageRating} out of 5 stars|"
+                             role="img">
+
+                            <i th:each="star : ${#numbers.sequence(1, 5)}"
+                               th:class="${averageRating >= star
+                                   ? 'fa-solid fa-star filled-star'
+                                   : (averageRating >= star - 0.5
+                                   ? 'fa-solid fa-star-half-stroke filled-star'
+                                   : 'fa-regular fa-star empty-star')}"
+                               aria-hidden="true">
+
+                            </i>
+
+                        </div>
+
+                        <p th:if="${totalReviews > 0}"
+                           th:text="|Based on ${totalReviews} customer reviews|">
+
+                        </p>
+
+                        <p th:if="${totalReviews == 0}">
+                            No ratings received yet
+                        </p>
+
+                    </div>
+
+
+                    <!-- Rating Bars -->
+
+                    <div class="rating-bars"
+                         th:with="
+                            counts=${ {star5, star4, star3, star2, star1} },
+                            percentages=${ {star5Percentage, star4Percentage, star3Percentage, star2Percentage, star1Percentage} }">
+
+                        <div class="rating-bar-row"
+                             th:each="count, stat : ${counts}">
+
+                            <div class="rating-bar-label">
+
+                                <span th:text="${5 - stat.index}">
+                                    5
+                                </span>
+
+                                <i class="fa-solid fa-star filled-star"></i>
+
+                            </div>
+
+                            <progress class="rating-progress"
+                                      max="100"
+                                      th:value="${percentages[stat.index]}"
+                                      th:attr="aria-label=|${5 - stat.index} star ratings|">
+
+                            </progress>
+
+                            <span class="rating-count"
+                                  th:text="${count}">
+
+                                0
+
+                            </span>
+
+                            <span class="rating-percentage"
+                                  th:text="|${#numbers.formatDecimal(percentages[stat.index], 1, 0)}%|">
+
+                                0%
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Customer Feedback -->
+
+            <section class="content-card customer-feedback-section">
+
+                <div class="reviews-section-heading">
+
+                    <div>
+
+                        <h2>Customer Feedback</h2>
+
+                        <p>Read reviews from your passengers</p>
+
+                    </div>
+
+                    <div class="section-heading-icon">
+
+                        <i class="fa-solid fa-message"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Empty State -->
+
+                <div class="reviews-empty-state"
+                     th:if="${#lists.isEmpty(reviews)}">
+
+                    <div class="reviews-empty-icon">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                    </div>
+
+                    <h3>No Reviews Yet</h3>
+
+                    <p>
+                        Customer feedback will appear here
+                        after passengers review their rides.
+                    </p>
+
+                    <a th:href="@{/driver/available-rides}"
+                       class="primary-btn">
+
+                        Find Available Rides
+
+                    </a>
+
+                </div>
+
+
+                <!-- Feedback Content -->
+
+                <div th:unless="${#lists.isEmpty(reviews)}">
+
+                    <!-- Search and Filters -->
+
+                    <div class="driver-review-filters">
+
+                        <div class="driver-review-search">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="search"
+                                   id="reviewSearch"
+                                   aria-label="Search customer reviews"
+                                   placeholder="Search customer, ride or feedback...">
+
+                        </div>
+
+                        <select id="ratingFilter"
+                                aria-label="Filter by rating">
+
+                            <option value="ALL">
+                                All Ratings
+                            </option>
+
+                            <option value="5">5 Stars</option>
+
+                            <option value="4">4 Stars</option>
+
+                            <option value="3">3 Stars</option>
+
+                            <option value="2">2 Stars</option>
+
+                            <option value="1">1 Star</option>
+
+                        </select>
+
+
+                        <select id="reviewSort"
+                                aria-label="Sort reviews">
+
+                            <option value="NEWEST">
+                                Newest First
+                            </option>
+
+                            <option value="OLDEST">
+                                Oldest First
+                            </option>
+
+                            <option value="HIGHEST">
+                                Highest Rating
+                            </option>
+
+                            <option value="LOWEST">
+                                Lowest Rating
+                            </option>
+
+                        </select>
+
+
+                        <button type="button"
+                                id="resetReviewFilter"
+                                class="review-reset-btn">
+
+                            <i class="fa-solid fa-rotate-left"></i>
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Review Count -->
+
+                    <p class="review-result-count"
+                       id="reviewCount"
+                       aria-live="polite"
+                       th:text="|Showing ${#lists.size(reviews)} reviews|">
+
+                    </p>
+
+
+                    <!-- Review List -->
+
+                    <div class="driver-feedback-list"
+                         id="feedbackList">
+
+                        <article class="driver-feedback-card review-item"
+                                 th:each="review : ${reviews}"
+                                 th:data-rating="${review.rating}"
+                                 th:data-date="${review.createdAt}">
+
+                            <!-- Customer Information -->
+
+                            <div class="feedback-card-header">
+
+                                <div class="feedback-customer-info">
+
+                                    <div class="feedback-avatar"
+                                         th:text="${#strings.isEmpty(review.customer.name) ? 'C' : #strings.toUpperCase(#strings.substring(review.customer.name, 0, 1))}">
+
+                                        C
+
+                                    </div>
+
+                                    <div class="feedback-customer-name">
+
+                                        <h3 th:text="${review.customer.name}">
+                                            Customer Name
+                                        </h3>
+
+                                        <p th:text="|Ride #RX${review.booking.id}|">
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="feedback-rating-info">
+
+                                    <div class="feedback-stars"
+                                         role="img"
+                                         th:attr="aria-label=|${review.rating} out of 5 stars|">
+
+                                        <i th:each="star : ${#numbers.sequence(1, 5)}"
+                                           th:class="${star <= review.rating
+                                               ? 'fa-solid fa-star filled-star'
+                                               : 'fa-regular fa-star empty-star'}"
+                                           aria-hidden="true">
+
+                                        </i>
+
+                                        <strong th:text="|${review.rating}/5|">
+
+                                        </strong>
+
+                                    </div>
+
+                                    <span class="feedback-date">
+
+                                        <i class="fa-regular fa-calendar"></i>
+
+                                        <span th:text="${#temporals.format(review.createdAt, 'dd MMM yyyy')}">
+
+                                        </span>
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Customer Comment -->
+
+                            <div class="feedback-comment-box">
+
+                                <i class="fa-solid fa-quote-left"></i>
+
+                                <p th:text="${#strings.isEmpty(review.comment)
+                                    ? 'No written feedback provided.'
+                                    : review.comment}">
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- Ride Route -->
+
+                            <div class="feedback-route">
+
+                                <div class="feedback-route-location">
+
+                                    <i class="fa-solid fa-circle-dot pickup-icon"></i>
+
+                                    <div>
+
+                                        <small>Pickup</small>
+
+                                        <p th:text="${review.booking.pickupLocation}">
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="feedback-route-arrow">
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </div>
+
+
+                                <div class="feedback-route-location">
+
+                                    <i class="fa-solid fa-location-dot drop-icon"></i>
+
+                                    <div>
+
+                                        <small>Destination</small>
+
+                                        <p th:text="${review.booking.dropLocation}">
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- No Matching Reviews -->
+
+                    <div class="reviews-empty-state"
+                         id="noMatchingReviews"
+                         hidden>
+
+                        <div class="reviews-empty-icon">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                        </div>
+
+                        <h3>No Matching Reviews</h3>
+
+                        <p>Try changing your search or rating filter.</p>
+
+                        <button type="button"
+                                class="dark-btn"
+                                id="clearReviewFilters">
+
+                            Clear Filters
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- Mobile Navigation -->
+
+<dialog class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Driver navigation">
+
+    <button type="button"
+            class="menu-close"
+            id="closeMenu"
+            aria-label="Close navigation">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <aside th:replace="~{fragments/driver-sidebar :: sidebar('reviews')}">
+    </aside>
+
+</dialog>
+
+
+<!-- JavaScript -->
+
+<script th:src="@{/js/driver-dashboard.js}" defer></script>
+
+<script th:src="@{/js/driver-reviews.js}" defer></script>
+
+</body>
+
+</html>

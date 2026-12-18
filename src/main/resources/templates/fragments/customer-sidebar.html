@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<aside class="sidebar" th:fragment="sidebar(activePage)">
+
+    <!-- Brand Logo -->
+    <a th:href="@{/}" class="logo">
+
+        <span class="sidebar-logo-icon">
+            <i class="fa-solid fa-car" aria-hidden="true"></i>
+        </span>
+
+        <strong>Ride<span>X.</span></strong>
+
+    </a>
+
+    <!-- Navigation -->
+    <nav aria-label="Customer navigation">
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <ul class="sidebar-menu">
+
+            <!-- Dashboard -->
+            <li>
+                <a th:href="@{/customer/dashboard}"
+                   th:classappend="${activePage == 'dashboard' ? 'active' : ''}"
+                   th:attr="aria-current=${activePage == 'dashboard' ? 'page' : null}">
+
+                    <i class="fa-solid fa-table-columns"
+                       aria-hidden="true"></i>
+
+                    <span>Overview</span>
+
+                </a>
+            </li>
+
+            <!-- Book Ride -->
+            <li>
+                <a th:href="@{/customer/book-ride}"
+                   th:classappend="${activePage == 'booking' ? 'active' : ''}"
+                   th:attr="aria-current=${activePage == 'booking' ? 'page' : null}">
+
+                    <i class="fa-solid fa-car-side"
+                       aria-hidden="true"></i>
+
+                    <span>Book a ride</span>
+
+                </a>
+            </li>
+
+            <!-- My Rides -->
+            <li>
+                <a th:href="@{/customer/my-rides}"
+                   th:classappend="${activePage == 'rides' ? 'active' : ''}"
+                   th:attr="aria-current=${activePage == 'rides' ? 'page' : null}">
+
+                    <i class="fa-solid fa-clock-rotate-left"
+                       aria-hidden="true"></i>
+
+                    <span>My rides</span>
+
+                </a>
+            </li>
+
+            <!-- Transactions -->
+            <li>
+                <a th:href="@{/customer/payment/transactions}"
+                   th:classappend="${activePage == 'transactions' ? 'active' : ''}"
+                   th:attr="aria-current=${activePage == 'transactions' ? 'page' : null}">
+
+                    <i class="fa-solid fa-wallet"
+                       aria-hidden="true"></i>
+
+                    <span>Transactions</span>
+
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- General Navigation -->
+        <p class="menu-title general-menu-title">
+            GENERAL
+        </p>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a th:href="@{/}">
+
+                    <i class="fa-solid fa-house"
+                       aria-hidden="true"></i>
+
+                    <span>Back to home</span>
+
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+
+        <div class="sidebar-account">
+
+            <div class="sidebar-account-icon">
+
+                <i class="fa-regular fa-user"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="sidebar-account-details">
+
+                <strong>Customer account</strong>
+
+                <small>RideX Passenger</small>
+
+            </div>
+
+        </div>
+
+        <!-- Secure Logout -->
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button type="submit" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"
+                   aria-hidden="true"></i>
+
+                <span>Sign out</span>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+</body>
+
+</html>

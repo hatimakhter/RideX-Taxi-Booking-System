@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/admin-layout :: layout(
+      'customers',
+      'Manage Customers',
+      'Manage registered customers',
+      ~{::section#pageContent})}">
+
+<body>
+
+<section id="pageContent">
+
+    <section class="banner">
+
+        <div>
+
+            <small>ACCOUNT MANAGEMENT</small>
+
+            <h2>Manage Customers</h2>
+
+            <p>Search and manage customer account access.</p>
+
+        </div>
+
+        <i class="fa-solid fa-users"></i>
+
+    </section>
+
+    <div class="stats">
+
+        <article class="stat">
+
+            <i class="fa-solid fa-users"></i>
+
+            <div>
+
+                <p>Registered Customers</p>
+
+                <strong th:text="${#lists.size(customers)}">
+                    0
+                </strong>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <section class="card" data-records>
+
+        <h2>All Customers</h2>
+
+        <!-- Filters -->
+
+        <div class="toolbar">
+
+            <label class="search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       data-search
+                       aria-label="Search customers"
+                       placeholder="Search customers...">
+
+            </label>
+
+            <select data-filter="status"
+                    aria-label="Account status">
+
+                <option value="">All Accounts</option>
+                <option value="ACTIVE">Active</option>
+                <option value="DISABLED">Disabled</option>
+
+            </select>
+
+            <button type="button" data-reset>
+                Reset
+            </button>
+
+        </div>
+
+        <p class="muted" data-count aria-live="polite"></p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Account</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="customer : ${customers}"
+                    th:data-status="${customer.enabled
+                        ? 'ACTIVE' : 'DISABLED'}">
+
+                    <td th:text="${customer.id}"></td>
+
+                    <td>
+
+                        <strong th:text="${customer.name}">
+                        </strong>
+
+                        <small th:text="${customer.email}">
+                        </small>
+
+                    </td>
+
+                    <td th:text="${customer.phone}"></td>
+
+                    <td>
+
+                        <span class="status"
+                              th:classappend="${customer.enabled
+                                  ? 'ACTIVE' : 'DISABLED'}"
+                              th:text="${customer.enabled
+                                  ? 'Active' : 'Disabled'}">
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <form method="post"
+                              th:action="@{/admin/users/{id}/status(id=${customer.id})}"
+                              data-account-action>
+
+                            <input type="hidden"
+                                   name="enabled"
+                                   th:value="${!customer.enabled}">
+
+                            <input type="hidden"
+                                   name="page"
+                                   value="customers">
+
+                            <button type="submit"
+                                    th:classappend="${customer.enabled
+                                        ? 'danger' : 'enable'}"
+                                    th:text="${customer.enabled
+                                        ? 'Disable' : 'Enable'}">
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="empty" data-empty hidden>
+            No matching customers found.
+        </div>
+
+        <div class="pagination">
+
+            <button type="button" data-prev>
+                Previous
+            </button>
+
+            <span data-page></span>
+
+            <button type="button" data-next>
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+</section>
+
+</body>
+</html>

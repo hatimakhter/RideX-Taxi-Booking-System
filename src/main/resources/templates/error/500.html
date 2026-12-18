@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Server Error | RideX</title>
+
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+</head>
+
+<body>
+
+<div class="error-container">
+
+    <a th:href="@{/}" class="error-logo">
+        Ride<span>X.</span>
+    </a>
+
+    <div class="error-code">500</div>
+
+    <h1>Something Went Wrong</h1>
+
+    <p>
+        We encountered an unexpected server error.
+        Please try again later.
+    </p>
+
+    <div class="error-actions">
+
+        <a th:href="@{/}" class="home-btn">
+            Back to Homepage
+        </a>
+
+        <a th:href="@{/dashboard}" class="dashboard-btn">
+            Go to Dashboard
+        </a>
+
+    </div>
+
+    <footer>RideX Taxi Booking System</footer>
+
+</div>
+
+</body>
+</html>
