@@ -2,5 +2,22 @@
 
 !Dockerfile
 !.dockerignore
-!target/
-!target/Taxi_booking-0.0.1-SNAPSHOT.jar
+
+!pom.xml
+!mvnw
+
+!.mvn/
+!.mvn/**
+
+!src/
+!src/**
+
+**/.env
+**/.env.*
+**/application-local.properties
+**/application-secret.properties
+**/secrets.properties
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
