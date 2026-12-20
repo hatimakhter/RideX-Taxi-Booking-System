@@ -1,68 +1,165 @@
 
-# RideX – Taxi Booking System
+<div align="center">
 
-RideX is a full-stack taxi booking application built using Java and Spring Boot. It provides a centralized platform for customers to book rides, drivers to manage trips, and administrators to monitor platform operations.
+# RideX – Smart Taxi Booking System
 
-The application integrates interactive maps, automated fare calculation, Razorpay payments, role-based authentication, PDF invoice generation, and driver reviews.
+### Book. Ride. Arrive.
+
+A modern full-stack taxi booking platform with intelligent route mapping, secure payments, and role-based dashboards.
+
+![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-131415?style=for-the-badge&logo=railway&logoColor=white)
+
+[![Live Website](https://img.shields.io/badge/Live_Website-Visit_RideX-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](YOUR_LIVE_WEBSITE_URL)
+
+[![GitHub](https://img.shields.io/badge/Source_Code-GitHub-black?style=for-the-badge&logo=github)](https://github.com/hatimakhter/RideX-Taxi-Booking-System)
+
+</div>
 
 ---
 
-## Features
+## Overview
 
-### Customer Module
+RideX is a full-stack taxi booking and management system designed to connect customers and drivers through a secure and user-friendly platform.
 
-- Customer registration and secure login
-- Interactive map-based ride booking
-- Pickup and drop location selection
-- Real-time route and distance calculation
-- Automated fare estimation
-- Multiple vehicle categories: Mini, Sedan, and SUV
-- Ride history and booking cancellation
-- Online and cash payment options
-- PDF invoice generation
-- Driver ratings and reviews
+The system manages the complete ride lifecycle, from location selection and fare estimation to ride completion, payment processing, invoice generation, and customer feedback.
 
-### Driver Module
+It follows a layered architecture and uses Spring Security for authentication and authorization, MariaDB for persistent data storage, and Docker for containerized cloud deployment.
 
-- Driver registration and authentication
-- Driver profile and vehicle management
-- Online and offline availability
-- View and accept available ride requests
+---
+
+## Live Demo
+
+**Website:** [Launch RideX](YOUR_LIVE_WEBSITE_URL)
+
+**Deployment Platform:** Railway
+
+**Payment Mode:** Razorpay Test Mode
+
+---
+
+## Application Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Customer Dashboard
+
+![Customer Dashboard](screenshots/customer-dashboard.png)
+
+### Map-Based Ride Booking
+
+![Ride Booking](screenshots/book-ride.png)
+
+### Driver Dashboard
+
+![Driver Dashboard](screenshots/driver-dashboard.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Payment Gateway
+
+![Payment Gateway](screenshots/payment.png)
+
+---
+
+## Key Features
+
+| Feature | Description |
+|---------|-------------|
+| Role-Based Access | Separate Customer, Driver and Admin dashboards |
+| Smart Booking | Interactive pickup and drop location selection |
+| Route Mapping | Route, distance and estimated duration calculation |
+| Fare Estimation | Automated vehicle-based fare calculation |
+| Ride Management | Complete ride lifecycle management |
+| Secure Payments | Razorpay integration and cash payment support |
+| Digital Invoices | Downloadable PDF payment receipts |
+| Ratings & Reviews | Customer feedback and driver ratings |
+| Admin Analytics | Booking, payment and revenue monitoring |
+| Cloud Deployment | Docker-based deployment on Railway |
+
+---
+
+## User Modules
+
+### Customer
+
+- Register and securely log in
+- Select pickup and drop locations
+- View route, distance and estimated fare
+- Choose Mini, Sedan or SUV
+- Book and cancel eligible rides
+- View ride history
+- Pay using Razorpay or cash
+- Download PDF invoices
+- Submit driver ratings and reviews
+
+### Driver
+
+- Manage driver and vehicle profiles
+- Set online or offline availability
+- View and accept ride requests
 - Start and complete rides
-- Cash payment confirmation
-- Earnings dashboard
-- Customer ratings and reviews
+- Confirm cash payments
+- Monitor earnings and ride history
+- View customer feedback
 
-### Admin Module
+### Administrator
 
-- Centralized admin dashboard
-- Customer and driver management
-- Account activation and deactivation
-- Booking management
-- Payment and transaction monitoring
-- Revenue analytics
-- Ratings and reviews management
+- Monitor platform statistics
+- Manage customers and drivers
+- Activate or deactivate accounts
+- Monitor ride bookings
+- View payment transactions
+- Track revenue
+- Monitor ratings and reviews
 
 ---
 
 ## Technology Stack
 
-| Category | Technologies |
-|----------|-------------|
-| Programming Language | Java |
-| Backend | Spring Boot, Spring MVC |
-| Frontend | HTML5, CSS3, JavaScript, Thymeleaf |
-| Security | Spring Security, BCrypt, CSRF Protection |
-| ORM | Spring Data JPA, Hibernate |
-| Database | MariaDB |
-| Payment Gateway | Razorpay |
-| Maps | Leaflet.js, OpenStreetMap, Nominatim, OSRM |
-| PDF Generation | OpenPDF |
-| Testing | JUnit, Mockito |
-| Build Tool | Maven |
-| Containerization | Docker, Docker Compose |
-| Deployment | Railway |
-| Version Control | Git, GitHub |
+### Backend
+
+![Java](https://img.shields.io/badge/Java-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?logo=springsecurity&logoColor=white)
+![Hibernate](https://img.shields.io/badge/Hibernate-59666C?logo=hibernate&logoColor=white)
+
+### Frontend
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?logo=thymeleaf&logoColor=white)
+
+### Database and DevOps
+
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-131415?logo=railway&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
+
+### External Services
+
+- Razorpay – Payment Gateway
+- Leaflet.js – Interactive Maps
+- OpenStreetMap – Map Data
+- Nominatim – Location Search
+- OSRM – Route Calculation
+- OpenPDF – Invoice Generation
+
+### Testing
+
+- JUnit
+- Mockito
 
 ---
 
@@ -70,102 +167,92 @@ The application integrates interactive maps, automated fare calculation, Razorpa
 
 ```mermaid
 flowchart TD
-    A[Customer] --> D[Presentation Layer]
+    A[Customer] --> D[Web Application]
     B[Driver] --> D
     C[Admin] --> D
+
     D --> E[Spring Security]
     E --> F[Controller Layer]
     F --> G[Service Layer]
     G --> H[Repository Layer]
     H --> I[(MariaDB)]
+
     G --> J[Razorpay API]
-    G --> K[Map and Routing APIs]
+    G --> K[Map and Routing API]
     G --> L[PDF Invoice Generator]
 ```
 
-The application follows a layered architecture to maintain separation of concerns, modularity, and maintainability.
+The application follows a layered MVC architecture to ensure modularity, maintainability, and separation of concerns.
 
 ---
 
-## Ride Booking Workflow
+## Ride Lifecycle
 
 ```mermaid
-flowchart TD
-    A[Customer Books Ride] --> B[Pending]
-    B --> C[Driver Accepts Ride]
-    B --> X[Cancelled]
-    C --> D[Accepted]
-    D --> E[In Progress]
-    E --> F[Completed]
-    F --> G{Payment Method}
-    G --> H[Online Payment]
-    G --> I[Cash Payment]
-    H --> J[Payment Verification]
-    I --> K[Driver Confirmation]
-    J --> L[Paid]
-    K --> L
-    L --> M[Download Invoice]
-    M --> N[Rate Driver]
+flowchart LR
+    A[Pending] --> B[Accepted]
+    B --> C[In Progress]
+    C --> D[Completed]
+    A --> E[Cancelled]
+    D --> F[Payment]
+    F --> G[Invoice]
+    G --> H[Review]
 ```
 
 ---
 
-## Database Design
-
-The application uses a relational database with the following core tables:
-
-| Table | Description |
-|-------|-------------|
-| users | Customer, driver, and admin accounts |
-| driver_profiles | Driver and vehicle information |
-| bookings | Ride details and booking status |
-| payments | Payment and transaction records |
-| reviews | Customer ratings and driver reviews |
+## Database Architecture
 
 ```mermaid
 erDiagram
     USERS ||--o| DRIVER_PROFILES : has
     USERS ||--o{ BOOKINGS : books
     USERS o|--o{ BOOKINGS : drives
-    BOOKINGS ||--o{ PAYMENTS : has
+    BOOKINGS ||--o{ PAYMENTS : contains
     BOOKINGS ||--o| REVIEWS : receives
     USERS ||--o{ REVIEWS : writes
-    USERS ||--o{ REVIEWS : receives
 ```
+
+| Table | Purpose |
+|-------|---------|
+| users | User accounts and roles |
+| driver_profiles | Driver and vehicle information |
+| bookings | Ride details and status |
+| payments | Payment transaction records |
+| reviews | Ratings and customer feedback |
 
 ---
 
-## Security Features
+## Security Implementation
 
 - Spring Security authentication
-- Role-based access control (RBAC)
-- BCrypt password hashing
+- Role-based access control
+- BCrypt password encryption through hashing
 - CSRF protection
 - Server-side input validation
-- Session management
-- Booking ownership verification
-- Razorpay payment signature verification
+- Session-based authentication
+- Booking ownership validation
+- Payment signature verification
 - Webhook signature validation
-- Environment-based secret management
-- Transaction management and concurrency control
+- Duplicate payment prevention
+- Database transaction management
+- Environment-based credential management
 
 ---
 
 ## Fare Calculation
 
-The application calculates ride fares based on vehicle type and travel distance.
-
-| Vehicle Type | Base Fare | Per Kilometer |
-|--------------|-----------|---------------|
-| Mini | INR 40 | INR 12 |
-| Sedan | INR 60 | INR 16 |
-| SUV | INR 80 | INR 22 |
-
-Formula:
+| Vehicle | Base Fare | Rate per KM |
+|---------|-----------|-------------|
+| Mini | ₹40 | ₹12 |
+| Sedan | ₹60 | ₹16 |
+| SUV | ₹80 | ₹22 |
 
 ```text
-Total Fare = Base Fare + (Distance × Rate Per Kilometer)
+Total Fare = Base Fare + (Distance × Rate per KM)
 ```
+
+Fare calculation is performed on the server to prevent client-side manipulation.
 
 ---
 
@@ -173,42 +260,35 @@ Total Fare = Base Fare + (Distance × Rate Per Kilometer)
 
 ### Prerequisites
 
-- Java 17 or higher
+- Java 17+
 - MariaDB
 - Git
-- Docker and Docker Compose (optional)
-- Razorpay test account
+- Docker (optional)
+- Razorpay Test Account
 
-### 1. Clone the Repository
+### Clone Repository
 
 ```bash
 git clone https://github.com/hatimakhter/RideX-Taxi-Booking-System.git
-
 cd RideX-Taxi-Booking-System
 ```
 
-### 2. Configure the Database
-
-Create a MariaDB database:
+### Database Setup
 
 ```sql
 CREATE DATABASE taxi_booking;
 ```
 
-Import the database schema available at:
+Import the schema from `database/init.sql`.
 
-```text
-database/init.sql
-```
+### Environment Configuration
 
-### 3. Configure Environment Variables
-
-Create a `.env` file using `.env.example` as a reference.
+Configure the following environment variables:
 
 ```env
 DB_URL=jdbc:mariadb://localhost:3306/taxi_booking
-DB_USERNAME=your_database_username
-DB_PASSWORD=your_database_password
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
 
 RAZORPAY_KEY_ID=your_test_key_id
 RAZORPAY_KEY_SECRET=your_test_key_secret
@@ -217,187 +297,130 @@ RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
 PORT=8085
 ```
 
-For local Maven execution, configure these variables in your IDE or terminal environment. Spring Boot does not automatically load a `.env` file.
+Set these variables in your terminal or IDE.
 
-Never commit actual credentials or secret keys to GitHub.
+Never commit actual credentials to GitHub.
 
-### 4. Run the Application
+### Run Locally
 
-For Windows:
+Windows:
 
-```bash
-mvnw.cmd spring-boot:run
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
-For Linux or macOS:
+Linux/macOS:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Open the application:
+Open:
 
-```text
 http://localhost:8085
-```
 
 ---
 
-## Running with Docker
+## Docker Deployment
 
-The project supports containerized deployment using Docker and Docker Compose.
+RideX supports multi-stage Docker builds and Docker Compose.
 
-Configure the required database passwords and Razorpay credentials in your `.env` file before starting the containers.
-
-### Build and Start Containers
+Configure `DB_PASSWORD`, `DB_ROOT_PASSWORD`, and the Razorpay credentials in your `.env` file before starting the containers.
 
 ```bash
 docker compose up -d --build
 ```
 
-### Check Container Status
+Check running containers:
 
 ```bash
 docker compose ps
 ```
 
-### View Application Logs
+View application logs:
 
 ```bash
 docker compose logs -f app
 ```
 
-### Access the Application
+Access the Docker application:
 
-```text
 http://localhost:8086
-```
 
-### Stop Containers
+Stop the application:
 
 ```bash
 docker compose down
 ```
 
-The database uses a persistent Docker volume to retain application data.
+---
+
+## Cloud Deployment Architecture
+
+```mermaid
+flowchart LR
+    A[GitHub Repository] --> B[Railway]
+    B --> C[Docker Container]
+    C --> D[Spring Boot Application]
+    D --> E[(MariaDB Service)]
+    F[Web Browser] -->|HTTPS| D
+    D --> G[Razorpay API]
+```
+
+The project uses Docker-based deployment on Railway with a cloud-hosted MariaDB database.
 
 ---
 
 ## Testing
 
-The project includes unit tests for core business logic using JUnit and Mockito.
+Unit tests are implemented using JUnit and Mockito for core business logic.
 
-### Tested Components
-
-- Fare calculation service
-- Booking service
-- Payment service
-- Booking status transitions
-- Payment validation
+- Fare calculation
+- Booking validation
+- Ride status management
+- Payment verification
 - Business rule validation
 
-Run tests on Windows:
+Run tests:
 
-```bash
-mvnw.cmd test
+```powershell
+.\mvnw.cmd test
 ```
 
-Run tests on Linux or macOS:
-
-```bash
-./mvnw test
-```
-
----
-
-## Cloud Deployment
-
-The application is deployed on Railway using a multi-stage Docker build.
-
-Deployment configuration includes:
-
-- Dockerized Spring Boot application
-- Cloud-hosted MariaDB database
-- Private database networking
-- Environment-based configuration
-- Production Spring profile
-- Persistent database storage
-
----
-
-## Payment Integration
-
-RideX integrates Razorpay to support online payments in addition to cash payments.
-
-Payment features include:
-
-- Razorpay order creation
-- Payment signature verification
-- Payment amount validation
-- Duplicate payment prevention
-- Cash payment confirmation
-- Webhook handling
-- Transaction history
-- PDF invoice generation
-
-Razorpay integration is intended for test-mode transactions during development. Live payment and webhook verification are pending.
+Live payment and webhook verification are pending.
 
 ---
 
 ## Future Enhancements
 
-- Real-time driver location tracking
-- WebSocket-based live ride updates
-- Email and SMS notifications
-- Ride scheduling
-- Coupon and discount management
-- Automated driver matching
-- Dynamic pricing
-- Mobile application
-- GitHub Actions CI/CD pipeline
-- Advanced analytics and reporting
-
----
-
-## Learning Outcomes
-
-This project demonstrates practical experience in:
-
-- Full-stack Java development
-- Spring Boot application architecture
-- Authentication and authorization
-- Relational database design
-- REST API integration
-- Payment gateway integration
-- Transaction and concurrency management
-- Unit testing
-- Docker containerization
-- Cloud deployment
+- [ ] Real-time GPS driver tracking
+- [ ] WebSocket-based ride updates
+- [ ] Email and SMS notifications
+- [ ] Scheduled ride booking
+- [ ] Automated driver matching
+- [ ] Dynamic pricing
+- [ ] Coupon and discount system
+- [ ] GitHub Actions CI/CD
+- [ ] Mobile application
 
 ---
 
 ## Author
 
-**Hatim Akhter**
+### Hatim Akhter
 
-Computer Science and Engineering  
+Java Full Stack Developer | Computer Science and Engineering
+
 Government Engineering College, Vaishali
 
-- GitHub: [hatimakhter](https://github.com/hatimakhter)
+[![GitHub](https://img.shields.io/badge/GitHub-hatimakhter-181717?style=for-the-badge&logo=github)](https://github.com/hatimakhter)
 
 ---
 
-## Acknowledgements
+<div align="center">
 
-- Spring Boot
-- Spring Security
-- Razorpay
-- OpenStreetMap
-- Leaflet.js
-- MariaDB
-- Docker
-- Railway
+**Built with Java, Spring Boot and a passion for software development.**
 
----
+If you like this project, consider giving it a star.
 
-If you find this project useful, consider giving the repository a star.
+</div>
