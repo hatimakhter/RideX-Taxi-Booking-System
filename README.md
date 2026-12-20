@@ -1,207 +1,326 @@
 
 <div align="center">
 
-# RideX – Smart Taxi Booking System
+# RideX — Taxi Booking System
 
-### Book. Ride. Arrive.
+### Your Ride. Your Way.
 
-A modern full-stack taxi booking platform with intelligent route mapping, secure payments, and role-based dashboards.
+A modern full-stack taxi booking platform featuring interactive maps, automated fare calculation, secure payments, and role-based dashboards.
 
-![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=openjdk)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Railway](https://img.shields.io/badge/Railway-131415?style=for-the-badge&logo=railway&logoColor=white)
 
-[![Live Website](https://img.shields.io/badge/Live_Website-Visit_RideX-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](YOUR_LIVE_WEBSITE_URL)
+[![Live Website](https://img.shields.io/badge/LIVE_WEBSITE-Visit_RideX-FFD43B?style=for-the-badge&logo=googlechrome&logoColor=black)](https://ridexbooking-production.up.railway.app/)
 
-[![GitHub](https://img.shields.io/badge/Source_Code-GitHub-black?style=for-the-badge&logo=github)](https://github.com/hatimakhter/RideX-Taxi-Booking-System)
+[Live Demo](https://ridexbooking-production.up.railway.app/) • [Features](#features) • [Screenshots](#application-screenshots) • [Architecture](#system-architecture) • [Installation](#installation-and-setup)
+
+<br>
+
+[![RideX Homepage](src/main/resources/static/images/home.webp)](https://ridexbooking-production.up.railway.app/)
 
 </div>
 
 ---
 
-## Overview
+## Project Overview
 
-RideX is a full-stack taxi booking and management system designed to connect customers and drivers through a secure and user-friendly platform.
+**RideX** is a full-stack taxi booking and management system developed using Java, Spring Boot, Spring Security, Thymeleaf, and MariaDB.
 
-The system manages the complete ride lifecycle, from location selection and fare estimation to ride completion, payment processing, invoice generation, and customer feedback.
+The platform connects customers and drivers through a secure and user-friendly interface while providing administrators with a centralized dashboard to monitor and manage platform operations.
 
-It follows a layered architecture and uses Spring Security for authentication and authorization, MariaDB for persistent data storage, and Docker for containerized cloud deployment.
+RideX manages the complete ride lifecycle, including location selection, route calculation, fare estimation, ride acceptance, trip completion, payment processing, PDF invoice generation, and customer feedback.
+
+The application follows a layered MVC architecture and is containerized using Docker and deployed on Railway.
 
 ---
 
 ## Live Demo
 
-**Website:** [Launch RideX](YOUR_LIVE_WEBSITE_URL)
+| Resource | Link |
+|----------|------|
+| Live Website | [Visit RideX](https://ridexbooking-production.up.railway.app/) |
+| Login | [Sign In](https://ridexbooking-production.up.railway.app/login) |
+| Registration | [Create Account](https://ridexbooking-production.up.railway.app/register) |
+| Source Code | [GitHub Repository](https://github.com/hatimakhter/RideX-Taxi-Booking-System) |
+| Deployment | Railway |
+| Payment Gateway | Razorpay Test Mode |
 
-**Deployment Platform:** Railway
+> Users can create a customer or driver account to explore the application. Administrator credentials are not publicly shared for security reasons.
 
-**Payment Mode:** Razorpay Test Mode
+---
+
+## Features
+
+### Customer Module
+
+- Secure registration and authentication
+- Personalized customer dashboard
+- Interactive map-based taxi booking
+- Pickup and destination location search
+- Current location detection
+- Route visualization
+- Distance and estimated duration calculation
+- Automated vehicle-based fare estimation
+- Mini, Sedan, and SUV vehicle selection
+- Ride booking and cancellation
+- Ride history and status tracking
+- Razorpay online payment integration
+- Cash payment support
+- Transaction history
+- Downloadable PDF invoices
+- Driver ratings and reviews
+
+### Driver Module
+
+- Secure driver registration and authentication
+- Dedicated driver dashboard
+- Driver profile management
+- Vehicle information management
+- Online and offline availability
+- Vehicle-based ride request filtering
+- Accept available ride requests
+- Start and complete rides
+- Cash payment confirmation
+- Ride history management
+- Earnings monitoring
+- Customer ratings and feedback
+
+### Admin Module
+
+- Centralized administration dashboard
+- Customer management
+- Driver management
+- Account activation and deactivation
+- Booking management
+- Ride status monitoring
+- Payment transaction monitoring
+- Revenue and fare statistics
+- Ratings and reviews monitoring
+- Platform statistics
 
 ---
 
 ## Application Screenshots
 
-### Home Page
+### 1. Home Page
 
-![Home Page](screenshots/home.png)
+Modern landing page with intuitive navigation and ride booking access.
 
-### Customer Dashboard
-
-![Customer Dashboard](screenshots/customer-dashboard.png)
-
-### Map-Based Ride Booking
-
-![Ride Booking](screenshots/book-ride.png)
-
-### Driver Dashboard
-
-![Driver Dashboard](screenshots/driver-dashboard.png)
-
-### Admin Dashboard
-
-![Admin Dashboard](screenshots/admin-dashboard.png)
-
-### Payment Gateway
-
-![Payment Gateway](screenshots/payment.png)
+[![Home Page](src/main/resources/static/images/home.webp)](https://ridexbooking-production.up.railway.app/)
 
 ---
 
-## Key Features
+### 2. Login Page
 
-| Feature | Description |
-|---------|-------------|
-| Role-Based Access | Separate Customer, Driver and Admin dashboards |
-| Smart Booking | Interactive pickup and drop location selection |
-| Route Mapping | Route, distance and estimated duration calculation |
-| Fare Estimation | Automated vehicle-based fare calculation |
-| Ride Management | Complete ride lifecycle management |
-| Secure Payments | Razorpay integration and cash payment support |
-| Digital Invoices | Downloadable PDF payment receipts |
-| Ratings & Reviews | Customer feedback and driver ratings |
-| Admin Analytics | Booking, payment and revenue monitoring |
-| Cloud Deployment | Docker-based deployment on Railway |
+Secure authentication interface for customers, drivers, and administrators.
+
+![Login Page](src/main/resources/static/images/login.webp)
 
 ---
 
-## User Modules
+### 3. Registration Page
 
-### Customer
+Role-based account registration for passengers and drivers.
 
-- Register and securely log in
-- Select pickup and drop locations
-- View route, distance and estimated fare
-- Choose Mini, Sedan or SUV
-- Book and cancel eligible rides
-- View ride history
-- Pay using Razorpay or cash
-- Download PDF invoices
-- Submit driver ratings and reviews
+![Registration Page](src/main/resources/static/images/register.webp)
 
-### Driver
+---
 
-- Manage driver and vehicle profiles
-- Set online or offline availability
-- View and accept ride requests
-- Start and complete rides
-- Confirm cash payments
-- Monitor earnings and ride history
-- View customer feedback
+### 4. Customer Dashboard
 
-### Administrator
+Personalized dashboard displaying ride statistics, booking options, and transaction history.
 
-- Monitor platform statistics
-- Manage customers and drivers
-- Activate or deactivate accounts
-- Monitor ride bookings
-- View payment transactions
-- Track revenue
-- Monitor ratings and reviews
+![Customer Dashboard](src/main/resources/static/images/customer-dashboard.webp)
+
+---
+
+### 5. Map-Based Ride Booking
+
+Interactive maps with pickup and destination selection, route visualization, estimated travel duration, and vehicle-based fare comparison.
+
+![Book a Ride](src/main/resources/static/images/book-ride.webp)
+
+---
+
+### 6. Driver Dashboard
+
+Dedicated driver workspace for managing availability, ride requests, completed trips, and earnings.
+
+![Driver Dashboard](src/main/resources/static/images/driver-dashboard.webp)
+
+---
+
+### 7. Available Ride Requests
+
+Drivers can view and accept available ride requests matching their vehicle category.
+
+![Available Rides](src/main/resources/static/images/available-rides.webp)
+
+---
+
+### 8. Admin Dashboard
+
+Centralized platform monitoring with customer statistics, driver statistics, booking records, and completed ride fares.
+
+![Admin Dashboard](src/main/resources/static/images/admin-dashboard.webp)
 
 ---
 
 ## Technology Stack
 
+| Category | Technologies |
+|----------|-------------|
+| Programming Language | Java 17 |
+| Backend | Spring Boot, Spring MVC |
+| Frontend | HTML5, CSS3, JavaScript, Thymeleaf |
+| Security | Spring Security, BCrypt, CSRF Protection |
+| ORM | Spring Data JPA, Hibernate |
+| Database | MariaDB |
+| Payment Gateway | Razorpay |
+| Mapping | Leaflet.js, OpenStreetMap |
+| Geocoding | Nominatim API |
+| Routing | OSRM API |
+| PDF Generation | OpenPDF |
+| Testing | JUnit, Mockito |
+| Build Tool | Maven |
+| Containerization | Docker, Docker Compose |
+| Cloud Deployment | Railway |
+| Version Control | Git, GitHub |
+
 ### Backend
 
-![Java](https://img.shields.io/badge/Java-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white)
-![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?logo=springsecurity&logoColor=white)
-![Hibernate](https://img.shields.io/badge/Hibernate-59666C?logo=hibernate&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white)
+![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white)
 
 ### Frontend
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?logo=thymeleaf&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?style=flat-square&logo=thymeleaf&logoColor=white)
 
 ### Database and DevOps
 
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![Railway](https://img.shields.io/badge/Railway-131415?logo=railway&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
-
-### External Services
-
-- Razorpay – Payment Gateway
-- Leaflet.js – Interactive Maps
-- OpenStreetMap – Map Data
-- Nominatim – Location Search
-- OSRM – Route Calculation
-- OpenPDF – Invoice Generation
-
-### Testing
-
-- JUnit
-- Mockito
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-131415?style=flat-square&logo=railway&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
 
 ---
 
 ## System Architecture
 
+RideX follows a layered MVC architecture to ensure separation of concerns, modularity, and maintainability.
+
 ```mermaid
 flowchart TD
-    A[Customer] --> D[Web Application]
+    A[Customer] --> D[Presentation Layer]
     B[Driver] --> D
-    C[Admin] --> D
+    C[Administrator] --> D
 
     D --> E[Spring Security]
     E --> F[Controller Layer]
     F --> G[Service Layer]
     G --> H[Repository Layer]
-    H --> I[(MariaDB)]
+    H --> I[(MariaDB Database)]
 
     G --> J[Razorpay API]
-    G --> K[Map and Routing API]
+    G --> K[Mapping and Routing APIs]
     G --> L[PDF Invoice Generator]
+
+    style D fill:#FFD43B,color:#111827
+    style E fill:#6DB33F,color:#ffffff
+    style I fill:#003545,color:#ffffff
 ```
 
-The application follows a layered MVC architecture to ensure modularity, maintainability, and separation of concerns.
+### Architecture Layers
+
+| Layer | Responsibility |
+|-------|----------------|
+| Presentation Layer | Thymeleaf templates and user interface |
+| Security Layer | Authentication and authorization |
+| Controller Layer | HTTP request and response handling |
+| Service Layer | Business logic and validation |
+| Repository Layer | Database operations |
+| Database Layer | Persistent data storage |
+| External Services | Payments, maps, geocoding, and routing |
 
 ---
 
-## Ride Lifecycle
+## Ride Booking Workflow
 
 ```mermaid
-flowchart LR
-    A[Pending] --> B[Accepted]
-    B --> C[In Progress]
-    C --> D[Completed]
-    A --> E[Cancelled]
-    D --> F[Payment]
-    F --> G[Invoice]
-    G --> H[Review]
+flowchart TD
+    A[Customer Login] --> B[Select Pickup and Destination]
+    B --> C[Calculate Route]
+    C --> D[Select Vehicle]
+    D --> E[Calculate Fare]
+    E --> F[Confirm Booking]
+    F --> G[Pending Ride]
+
+    G --> H[Driver Accepts Ride]
+    G --> X[Cancelled]
+
+    H --> I[Accepted]
+    I --> J[In Progress]
+    J --> K[Completed]
+
+    K --> L{Payment Method}
+
+    L --> M[Razorpay Payment]
+    L --> N[Cash Payment]
+
+    M --> O[Payment Verification]
+    N --> P[Driver Confirmation]
+
+    O --> Q[Payment Completed]
+    P --> Q
+
+    Q --> R[Generate PDF Invoice]
+    R --> S[Rate and Review Driver]
+
+    style G fill:#FFD43B,color:#111827
+    style K fill:#22C55E,color:#ffffff
+    style X fill:#EF4444,color:#ffffff
 ```
 
 ---
 
-## Database Architecture
+## Ride Status Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> ACCEPTED
+    PENDING --> CANCELLED
+    ACCEPTED --> IN_PROGRESS
+    IN_PROGRESS --> COMPLETED
+    COMPLETED --> [*]
+    CANCELLED --> [*]
+```
+
+| Status | Description |
+|--------|-------------|
+| PENDING | Waiting for driver acceptance |
+| ACCEPTED | Driver has accepted the ride |
+| IN_PROGRESS | Ride has started |
+| COMPLETED | Ride has been completed |
+| CANCELLED | Ride has been cancelled |
+
+---
+
+## Database Design
+
+RideX uses a relational MariaDB database for managing user accounts, driver profiles, bookings, payments, and reviews.
 
 ```mermaid
 erDiagram
@@ -211,84 +330,191 @@ erDiagram
     BOOKINGS ||--o{ PAYMENTS : contains
     BOOKINGS ||--o| REVIEWS : receives
     USERS ||--o{ REVIEWS : writes
+    USERS ||--o{ REVIEWS : receives
 ```
 
-| Table | Purpose |
-|-------|---------|
-| users | User accounts and roles |
+### Database Tables
+
+| Table | Description |
+|-------|-------------|
+| users | User accounts, authentication, and roles |
 | driver_profiles | Driver and vehicle information |
-| bookings | Ride details and status |
-| payments | Payment transaction records |
-| reviews | Ratings and customer feedback |
+| bookings | Ride details, fare, and booking status |
+| payments | Payment and transaction records |
+| reviews | Customer ratings and driver feedback |
+
+---
+
+## Fare Calculation System
+
+RideX calculates the estimated ride fare based on route distance and the selected vehicle category.
+
+<div align="center">
+
+| Mini | Sedan | SUV |
+|------|-------|-----|
+| <img src="src/main/resources/static/images/mini.png" width="180"> | <img src="src/main/resources/static/images/sedan.png" width="180"> | <img src="src/main/resources/static/images/suv.png" width="180"> |
+| Base Fare: ₹40 | Base Fare: ₹60 | Base Fare: ₹80 |
+| ₹12/km | ₹16/km | ₹22/km |
+
+</div>
+
+### Fare Formula
+
+```text
+Total Fare = Base Fare + (Distance × Rate Per Kilometer)
+```
+
+### Example
+
+```text
+Vehicle Type : Mini
+Distance     : 5 KM
+Base Fare    : INR 40
+Rate Per KM  : INR 12
+
+Total Fare = 40 + (5 × 12)
+Total Fare = INR 100
+```
+
+Fare calculation is performed on the server to prevent client-side fare manipulation.
+
+---
+
+## Maps and Routing Integration
+
+RideX integrates mapping and routing services to provide an interactive booking experience.
+
+- Leaflet.js for interactive map visualization
+- OpenStreetMap for map data
+- Nominatim for location search
+- OSRM for route and distance calculation
+- Browser geolocation for current location detection
+- Route visualization with pickup and destination markers
+- Estimated travel duration
+- Vehicle-based fare comparison
 
 ---
 
 ## Security Implementation
 
+RideX implements multiple security mechanisms to protect user accounts, bookings, and payment transactions.
+
 - Spring Security authentication
-- Role-based access control
-- BCrypt password encryption through hashing
+- Role-Based Access Control (RBAC)
+- BCrypt password hashing
+- Session-based authentication
 - CSRF protection
 - Server-side input validation
-- Session-based authentication
+- Secure session cookies
+- Account status verification
 - Booking ownership validation
 - Payment signature verification
 - Webhook signature validation
 - Duplicate payment prevention
 - Database transaction management
-- Environment-based credential management
+- Concurrency control
+- Environment-based secret management
+
+### User Roles
+
+| Role | Permissions |
+|------|-------------|
+| CUSTOMER | Book rides, make payments, download invoices, and submit reviews |
+| DRIVER | Accept rides, manage trips, confirm cash payments, and monitor earnings |
+| ADMIN | Manage users, bookings, payments, and platform statistics |
 
 ---
 
-## Fare Calculation
+## Payment Gateway Integration
 
-| Vehicle | Base Fare | Rate per KM |
-|---------|-----------|-------------|
-| Mini | ₹40 | ₹12 |
-| Sedan | ₹60 | ₹16 |
-| SUV | ₹80 | ₹22 |
+RideX integrates Razorpay for online payment processing and supports cash payments.
 
-```text
-Total Fare = Base Fare + (Distance × Rate per KM)
+![Razorpay](https://img.shields.io/badge/Razorpay-Payment_Gateway-02042B?style=for-the-badge&logo=razorpay&logoColor=white)
+
+### Payment Features
+
+- Razorpay order creation
+- Online payment checkout
+- Payment signature verification
+- Payment amount validation
+- Duplicate payment prevention
+- Cash payment requests
+- Driver cash payment confirmation
+- Transaction history
+- PDF invoice generation
+- Webhook handling
+
+### Payment Workflow
+
+```mermaid
+flowchart TD
+    A[Completed Ride] --> B[Select Payment Method]
+
+    B --> C[Online Payment]
+    B --> D[Cash Payment]
+
+    C --> E[Create Razorpay Order]
+    E --> F[Razorpay Checkout]
+    F --> G[Verify Payment Signature]
+
+    D --> H[Driver Confirms Payment]
+
+    G --> I[Update Payment Status]
+    H --> I
+
+    I --> J[Generate PDF Invoice]
+
+    style J fill:#22C55E,color:#ffffff
 ```
 
-Fare calculation is performed on the server to prevent client-side manipulation.
+> Razorpay integration is intended for test-mode transactions. Live payment and webhook verification are pending.
 
 ---
 
-## Getting Started
+## Installation and Setup
 
 ### Prerequisites
 
-- Java 17+
+Make sure the following tools are installed:
+
+- Java 17 or higher
 - MariaDB
 - Git
-- Docker (optional)
-- Razorpay Test Account
+- Maven or Maven Wrapper
+- Docker and Docker Compose (optional)
+- Razorpay test account
 
-### Clone Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/hatimakhter/RideX-Taxi-Booking-System.git
+```
+
+```bash
 cd RideX-Taxi-Booking-System
 ```
 
-### Database Setup
+### Step 2: Create the Database
 
 ```sql
 CREATE DATABASE taxi_booking;
 ```
 
-Import the schema from `database/init.sql`.
+Import the database schema from:
 
-### Environment Configuration
+```text
+database/init.sql
+```
 
-Configure the following environment variables:
+### Step 3: Configure Environment Variables
+
+Configure the following variables in your IDE or terminal environment.
 
 ```env
 DB_URL=jdbc:mariadb://localhost:3306/taxi_booking
-DB_USERNAME=your_username
-DB_PASSWORD=your_password
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
 
 RAZORPAY_KEY_ID=your_test_key_id
 RAZORPAY_KEY_SECRET=your_test_key_secret
@@ -297,130 +523,239 @@ RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
 PORT=8085
 ```
 
-Set these variables in your terminal or IDE.
+> Never commit actual database passwords, API keys, or webhook secrets to GitHub. Spring Boot does not automatically load a `.env` file during normal Maven execution.
 
-Never commit actual credentials to GitHub.
+### Step 4: Run the Application
 
-### Run Locally
-
-Windows:
+Windows PowerShell:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-Linux/macOS:
+Linux or macOS:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Open:
+### Step 5: Open the Application
 
+```text
 http://localhost:8085
+```
 
 ---
 
-## Docker Deployment
+## Docker Setup
 
-RideX supports multi-stage Docker builds and Docker Compose.
+RideX supports containerized deployment using Docker and Docker Compose.
 
-Configure `DB_PASSWORD`, `DB_ROOT_PASSWORD`, and the Razorpay credentials in your `.env` file before starting the containers.
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+### Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+```env
+DB_PASSWORD=your_database_password
+DB_ROOT_PASSWORD=your_root_password
+
+RAZORPAY_KEY_ID=your_test_key_id
+RAZORPAY_KEY_SECRET=your_test_key_secret
+RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
+```
+
+### Build and Start Containers
 
 ```bash
 docker compose up -d --build
 ```
 
-Check running containers:
+### Check Running Containers
 
 ```bash
 docker compose ps
 ```
 
-View application logs:
+### View Application Logs
 
 ```bash
 docker compose logs -f app
 ```
 
-Access the Docker application:
+### Access the Docker Application
 
+```text
 http://localhost:8086
+```
 
-Stop the application:
+### Stop Containers
 
 ```bash
 docker compose down
 ```
 
+The database uses a persistent Docker volume to retain application data.
+
 ---
 
-## Cloud Deployment Architecture
+## Cloud Deployment
+
+RideX is deployed on Railway using a multi-stage Docker build.
+
+![Railway](https://img.shields.io/badge/Deployed_on-Railway-131415?style=for-the-badge&logo=railway&logoColor=white)
+
+### Deployment Architecture
 
 ```mermaid
-flowchart LR
-    A[GitHub Repository] --> B[Railway]
-    B --> C[Docker Container]
-    C --> D[Spring Boot Application]
-    D --> E[(MariaDB Service)]
-    F[Web Browser] -->|HTTPS| D
-    D --> G[Razorpay API]
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[Railway Deployment]
+    C --> D[Multi-stage Docker Build]
+    D --> E[Spring Boot Container]
+
+    F[Web Browser] -->|HTTPS| E
+
+    E --> G[(MariaDB Service)]
+    E --> H[Razorpay API]
+    E --> I[Mapping APIs]
+
+    style B fill:#181717,color:#ffffff
+    style C fill:#131415,color:#ffffff
+    style D fill:#2496ED,color:#ffffff
+    style G fill:#003545,color:#ffffff
 ```
 
-The project uses Docker-based deployment on Railway with a cloud-hosted MariaDB database.
+### Deployment Highlights
+
+- Multi-stage Docker build
+- Cloud-hosted Spring Boot application
+- Cloud-hosted MariaDB database
+- Private database networking
+- Production environment configuration
+- Environment-based secret management
+- Persistent database storage
+- HTTPS public access
+
+**Live Application:**  
+https://ridexbooking-production.up.railway.app/
 
 ---
 
 ## Testing
 
-Unit tests are implemented using JUnit and Mockito for core business logic.
+The project includes unit tests using JUnit and Mockito for core business logic.
 
-- Fare calculation
-- Booking validation
-- Ride status management
-- Payment verification
-- Business rule validation
+| Component | Testing Area |
+|-----------|--------------|
+| FareService | Fare calculation and input validation |
+| BookingService | Booking validation and ride status management |
+| PaymentService | Payment validation and verification |
 
-Run tests:
+### Run Unit Tests
+
+Windows:
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-Live payment and webhook verification are pending.
+Linux or macOS:
+
+```bash
+./mvnw test
+```
+
+### Deployment Verification
+
+- [x] Customer dashboard access
+- [x] Driver dashboard access
+- [x] Admin dashboard access
+- [x] Map-based route calculation
+- [x] Vehicle fare estimation
+- [x] Completed ride records
+- [ ] Live payment verification
+- [ ] Live webhook verification
+
+---
+
+## Engineering Highlights
+
+- Full-stack application development using Java and Spring Boot
+- Layered MVC architecture
+- Role-based authentication and authorization
+- REST API integration
+- Relational database design
+- Server-side fare calculation
+- Transactional booking and payment operations
+- Concurrency control for ride acceptance
+- Duplicate payment prevention
+- Unit testing using JUnit and Mockito
+- Docker containerization
+- Cloud deployment using Railway
 
 ---
 
 ## Future Enhancements
 
 - [ ] Real-time GPS driver tracking
-- [ ] WebSocket-based ride updates
-- [ ] Email and SMS notifications
+- [ ] WebSocket-based live ride updates
+- [ ] Automated nearest-driver matching
 - [ ] Scheduled ride booking
-- [ ] Automated driver matching
-- [ ] Dynamic pricing
-- [ ] Coupon and discount system
-- [ ] GitHub Actions CI/CD
+- [ ] Dynamic fare pricing
+- [ ] Email and SMS notifications
+- [ ] Coupon and discount management
+- [ ] Advanced analytics and reporting
+- [ ] GitHub Actions CI/CD pipeline
 - [ ] Mobile application
 
 ---
 
 ## Author
 
+<div align="center">
+
 ### Hatim Akhter
 
-Java Full Stack Developer | Computer Science and Engineering
+**Java Full Stack Developer | Computer Science and Engineering**
 
 Government Engineering College, Vaishali
 
-[![GitHub](https://img.shields.io/badge/GitHub-hatimakhter-181717?style=for-the-badge&logo=github)](https://github.com/hatimakhter)
+Java • Spring Boot • Spring Security • SQL • Web Development
+
+[![GitHub](https://img.shields.io/badge/GitHub-hatimakhter-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hatimakhter)
+
+</div>
+
+---
+
+## Acknowledgements
+
+- Spring Boot
+- Spring Security
+- MariaDB
+- Razorpay
+- OpenStreetMap
+- Leaflet.js
+- OSRM
+- Docker
+- Railway
 
 ---
 
 <div align="center">
 
-**Built with Java, Spring Boot and a passion for software development.**
+<img src="src/main/resources/static/images/taxi.png" width="280" alt="RideX Taxi">
 
-If you like this project, consider giving it a star.
+# RideX
+
+### Your Ride. Your Way.
+
+**Designed and Developed by Hatim Akhter**
+
+If you find this project useful, consider giving the repository a star.
+
+[![Visit Website](https://img.shields.io/badge/EXPLORE_RIDEX-Live_Website-FFD43B?style=for-the-badge&logo=googlechrome&logoColor=black)](https://ridexbooking-production.up.railway.app/)
 
 </div>
